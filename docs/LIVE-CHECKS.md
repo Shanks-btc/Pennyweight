@@ -10,9 +10,6 @@
 | Payment channel (batch-settlement) | Opened, used (5 calls with no per-call transaction), claimed, paid out and fully closed. Seller received 13,000 base units in total. After the 900 s grace period a rent-cleanup pass closed the channel account, returned the unused 1,000 base units to the payer and reclaimed about 1.74M lamports of rent. Channels are NOT part of this build. |
 | Economics | A settled `exact` payment costs the fee payer about 10,001 lamports, roughly the same as a $0.001 payment. Channels cost nothing per call after opening. |
 
-Totals: payer net USDC outflow equals what the seller received ($0.013); payer SOL outflow 0.00677 SOL, mostly token-account and channel rent.
-
-Verified live on mainnet (see the end-to-end section below): the buyer command line paying a seller that served a trivial echo tool, with three settled calls, one `over_total_cap` refusal and one `unknown_tool` refusal. Not verified live in this repository: the seller command line serving the CoinGecko tools and taking payment on mainnet. CoinGecko response shapes were checked with free reads of the live API, and the three tools were run against the live API by `scripts/live-coingecko.ts` on 14 December 2026 (free reads, no payment); the automated tests use fixtures.
 
 ## Transactions (open each on Solscan)
 
