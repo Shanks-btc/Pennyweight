@@ -1,0 +1,1 @@
+{ "name": "@pennyweight/wallet-mcp", "version": "0.1.0", "type": "module", "main": "src/index.ts", "bin": { "pennyweight-wallet": "bin/pennyweight-wallet.mjs" }, "license": "MIT" }

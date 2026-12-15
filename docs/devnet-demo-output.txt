@@ -1,0 +1,29 @@
+Pennyweight vault demo on Solana devnet, 2026-12-15T07:32:16.508Z
+vault program    9HEp9CJQXLKxKa78QsJMSLz59bAWxKYAe8sdvK4XBS5Z
+registry program 5fhJy9rreM36XM7jeob5AWkXNF3NbjNmPgYa2egNUvQ7
+owner 2x2x...wkiD  agent JAiK...Yh84  seller 3GUo...Mi6Z
+test mint        7m1QkYtCz374d9LAfrRg4YNbtkEB7wc8zfzoCuBYfneS (6 decimals, throwaway)
+
+register tool (price 1000 = 0.001): 2awVwkBE7e66krabF5o19wjUJCobqZFDQyufC7isLXiQdSm41AHX3iyzCsuUM7LFv1z6v3fUqUn9gTC8Qnjdsf3n
+  tool account 9bV9pThyFfCpFmm4fuWfSk6WcF3F9jCZYs83j9U1yULk
+create budget (total 3000, per call 2000, one seller): 2azAi7oo6ZJVja9V6JgCaKAsZG7y1sggkDarbf1eN8oqccuaYWpPnk2BGofGp1G6W1ZLBfRMF3abUkraGWYyGxdo
+  budget account 14GiENxQtok6PRR6GNKYo9UN9nsPKzUBnKtmRby1w4dC
+deposit 5000: 4rBRwNm2m9oatyn8xsjXe5J1nxYncFeaavpLxVmUrfhbbCRynea3AYhNdXWcUhwyq7Wq5Hp1QU8kL9PdH8wdJcpN
+
+pay 1 (agent signs, 1000): 2SLkm8qqVf47AyEiqruSzuy3B7mVmuWc9RMJRTZYEUDfuoHaTnFoJmQeRB6Zx8n13oYWP6URHQYcwhdL4YjTDqm
+pay 2 (agent signs, 1000): 5oiiaH93uCJ8EmEJSKdtFRtTFTyQQJGPBXTbAubv7anQRDgNGVMSi2KDgnhB4S49iJeTFp25z82uWoFpb8m8maDV
+pay 3 (agent signs, 1000): 3bQ6bTNG4fajPSayd8KaAw2h8TMEHQ1xYGonztKgvY8KBpgpp8Az6AqJUTBzWZ2ZHnRpAteSwmWFM4G6C4jDVyxE
+4th payment: refused by the program with OverTotalCap (simulation, nothing sent)
+  Program log: PW_REFUSED OverTotalCap
+wrong price (999): refused by the program with InvalidAmount (simulation, nothing sent)
+  Program log: PW_REFUSED InvalidAmount
+wrong payee: refused by the program with PayeeNotAllowed (simulation, nothing sent)
+  Program log: PW_REFUSED PayeeNotAllowed
+kill (owner): 5P6qwuJ36SEREqwJgRv7vR3JgVZ5LegrD1SmThfXVaXovgeiMs5KvVGwX4KkD8tMaCw9aAdjjctsbay1qpWnqwhw
+payment after kill: refused by the program with Killed (simulation, nothing sent)
+  Program log: PW_REFUSED Killed
+
+withdraw and close: 3AZK4etUf8Q3xZNUbqkCQgUtoCSN2wcvCq45PmRTTQshJL3ME6twfDiHSWkpFGnv1tFgmytP5BF7UkPX1QJn7LrV
+  the vault held 2000; the owner got back 2000
+  vault account closed: true; budget account closed: true
+  the seller's test-token balance: 3000

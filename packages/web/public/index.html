@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pennyweight: a budget for every paid tool call</title>
+<meta name="description" content="Payments middleware for AI agents and MCP builders on Solana. Price a tool in USDC, or give an agent a hard budget it cannot overspend.">
+<meta name="theme-color" content="#f3f1e9">
+<meta property="og:title" content="Pennyweight: a budget for every paid tool call">
+<meta property="og:description" content="Per-call USDC pricing for MCP tools and hard budgets for AI agents, settled on Solana mainnet.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body data-page="home">
+<div id="nav"></div>
+
+<section class="hero"><div class="wrap">
+  <div class="herocopy">
+    <a class="badge" href="#proof"><b>TESTED</b><span>Payments settled on Solana mainnet</span></a>
+    <h1>Let your agents pay for tools, <span class="hl">within a budget you set</span>.</h1>
+    <p class="lede">MCP builders put a price on a tool and get paid in USDC. Agents pay through a proxy that enforces a hard budget: a cap per call, a total cap, an expiry and an allowlist. Every payment is a Solana transaction you can open.</p>
+    <div class="actions">
+      <a class="btn" href="/seller"><span>Sell a tool</span><i>→</i></a>
+      <a class="btn ghost" href="/buyer"><span>Run an agent on a budget</span></a>
+    </div>
+    <div class="fine">Solana mainnet · USDC</div>
+  </div>
+
+  <div class="winwrap">
+    <div class="win" role="img" aria-label="Example budget view built from the data of the mainnet test round (three settled calls and two stopped at your budget), not the live dashboard">
+      <div class="winbar"><i></i><i></i><i></i><span>Example · budget view</span><em>● data from the mainnet test round</em></div>
+      <div class="winbody">
+        <div class="cards">
+          <div class="card dark"><span>Budget</span><b>0.003000</b></div>
+          <div class="card"><span>Spent</span><b>0.003000</b></div>
+          <div class="card rem"><span>Remaining</span><b>0.000000</b></div>
+          <div class="card"><span>Stopped at your budget</span><b>2</b></div>
+        </div>
+        <div class="wingrid">
+          <div class="sub">
+            <h4>Budget rules <span>USDC</span></h4>
+            <div class="limits">
+              <div><span>Per call cap</span><b>0.002000</b></div>
+              <div><span>Total cap</span><b>0.003000</b></div>
+            </div>
+            <div class="meter"><i class="grow" style="width:100%"></i></div>
+            <div class="allow" style="margin-top:14px"><span><b>echo</b> → U7vg…36T6</span></div>
+            <dl class="kv"><dt>Network</dt><dd>Solana mainnet</dd><dt>Asset</dt><dd>USDC</dd><dt>Fee payer</dt><dd>8LDW…9RUP</dd><dt>Network fee</dt><dd>10,001 lamports</dd></dl>
+          </div>
+          <div class="sub">
+            <h4>Recent activity <span>newest first</span></h4>
+            <div class="act"><span class="ic no">×</span><div><b>other</b><small>not on the allowlist</small></div><div class="amt">Stopped at your budget<em class="s-blocked">UNKNOWN_TOOL</em></div></div>
+            <div class="act"><span class="ic no">×</span><div><b>echo</b><small>4th call, over the total budget</small></div><div class="amt">Stopped at your budget<em class="s-blocked">OVER_TOTAL_CAP</em></div></div>
+            <div class="act"><span class="ic"><svg class="tick" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span><div><b>echo</b><small data-sigshort="2">…</small></div><div class="amt">0.001000<em class="s-settled">SETTLED</em></div></div>
+            <div class="act"><span class="ic"><svg class="tick" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span><div><b>echo</b><small data-sigshort="1">…</small></div><div class="amt">0.001000<em class="s-settled">SETTLED</em></div></div>
+            <div class="act"><span class="ic"><svg class="tick" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span><div><b>echo</b><small data-sigshort="0">…</small></div><div class="amt">0.001000<em class="s-settled">SETTLED</em></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="float"><div class="t"><span class="ic">×</span><div><b>Stopped at your budget</b><small>The 4th call would take spending past 0.003 USDC. Nothing was signed or sent.</small></div></div></div>
+  </div>
+  <p class="note cap">The real dashboard runs on your own machine and shows your own budget. This view uses the numbers from the mainnet test round.</p>
+</div>
+<div class="ticker" data-ticker></div>
+</section>
+
+<section class="sec" id="why"><div class="wrap">
+  <div class="band photo" style="--img:url(/img/band.jpg)">
+    <span role="img" aria-label="A person in a grey jacket working at a laptop at a wooden desk, with printed charts, a mug and a notebook beside it" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
+    <div class="stat-card"><div class="lab">The mainnet test round</div><div class="num"><span data-count="3">3</span> of 3</div><p>calls settled on Solana mainnet. Stopped at the budget (<span class="mono">over_total_cap</span>), after the tool ran exactly three times.</p></div>
+  </div>
+  <div class="sechead" style="margin-top:80px"><div><div class="eyebrow"><b>?</b>Why it exists</div><h2>Paying per call needs a limit and a price.</h2></div>
+    <p>Agents can now call paid tools by themselves. That works only if the owner can cap the spending and the builder can charge for one call.</p></div>
+  <div class="grid3">
+    <div class="panel pain"><span class="n">A</span><h3>An agent that can pay can overspend</h3><p>One loop or one bad prompt is enough to keep paying. The limit has to sit where the money leaves, not in the prompt.</p></div>
+    <div class="panel pain"><span class="n">B</span><h3>Per-call pricing is awkward today</h3><p>Subscriptions and API keys fit people, not a single call from an agent. A tool should be able to say: this call costs half a cent.</p></div>
+    <div class="panel pain"><span class="n">C</span><h3>A payment should be checkable</h3><p>A receipt should be a transaction signature anyone can open, not a line in a log you have to trust.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>→</b>How it works</div><h2>One call, four stops.</h2></div>
+    <p>The agent never holds more authority than the budget gives it. The seller is paid only after the tool has run.</p></div>
+  <div class="flow" aria-label="Flow of one paid call">
+    <div class="node panel"><span class="n">01 · AGENT</span><h3>Asks for a tool</h3><p>Any MCP client calls a paid tool through the proxy.</p></div>
+    <div class="wire" aria-hidden="true"><i></i></div>
+    <div class="node panel"><span class="n">02 · PROXY</span><h3>Checks the budget</h3><p>Cap per call, total cap, expiry, allowlist. Then it signs.</p>
+      <div class="chips"><em>per call</em><em>total</em><em>expiry</em><em>allowlist</em></div></div>
+    <div class="wire" aria-hidden="true"><i></i></div>
+    <div class="node panel"><span class="n">03 · SELLER</span><h3>Verifies, runs, settles</h3><p>The tool runs first. A failure or a timeout is not charged.</p></div>
+    <div class="wire" aria-hidden="true"><i></i></div>
+    <div class="node panel"><span class="n">04 · SOLANA</span><h3>Leaves a receipt</h3><p>A USDC transfer with a signature you can open on Solscan.</p></div>
+  </div>
+
+  <div class="feat">
+    <div class="ftxt"><div class="idx">01 / Budgets</div><h3>Every budget carries its own rules.</h3>
+      <p>Set what one call may cost, what the whole run may spend, and which tool may be paid at which address. The proxy holds the line.</p>
+      <ul class="checks"><li>A per-call cap and a total cap in USDC</li><li>An expiry, so a forgotten agent stops on its own</li><li>An allowlist: tool name and the pay-to address it may use</li></ul></div>
+    <div class="mock"><div class="mh"><b>Budget</b><span class="stamp warn">SPENT</span></div>
+      <div class="rt" style="font-size:44px;margin-top:0">0.003000<small> USDC</small></div>
+      <div class="meter"><i style="width:100%"></i></div>
+      <div class="limits"><div><span>Per call cap</span><b>0.002000</b></div><div><span>Total cap</span><b>0.003000</b></div></div>
+      <dl class="kv"><dt>Allowed tool</dt><dd>echo</dd><dt>Pay to</dt><dd>U7vg…36T6</dd><dt>Network</dt><dd>Solana mainnet</dd></dl></div>
+  </div>
+
+  <div class="feat flip">
+    <div class="ftxt"><div class="idx">02 / Checks</div><h3>A refusal you can read.</h3>
+      <p>Before anything is signed, the call is checked against every rule. If one fails, the call is refused with a named reason and no payment leaves.</p>
+      <ul class="checks"><li>Eight named refusal codes</li><li>The amount is written to disk before it is signed, so a crash cannot forget a spend</li><li>A stop button that refuses everything at once</li></ul></div>
+    <div class="mock"><div class="mh"><b>Call 4 · echo</b><span class="stamp no">Stopped at your budget</span></div>
+      <ul class="pol">
+        <li><span class="ck"><svg class="tick" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span><span>Payments are running</span><span class="v">not stopped</span></li>
+        <li><span class="ck"><svg class="tick" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span><span>Tool is on the allowlist</span><span class="v">echo</span></li>
+        <li><span class="ck"><svg class="tick" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span><span>Within the per-call cap</span><span class="v">0.001 of 0.002</span></li>
+        <li><span class="ck no">×</span><span>Within the total budget</span><span class="v bad">0.004 of 0.003</span></li>
+      </ul>
+      <div class="verdict"><div><b>Stopped at your budget. Nothing was signed.</b></div><code>over_total_cap</code></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="ftxt"><div class="idx">03 / Receipts</div><h3>Every payment is a transaction you can open.</h3>
+      <p>A settled call is a USDC transfer on Solana. The ledger keeps the signature, so anyone can check the payment without trusting a log.</p>
+      <ul class="checks"><li>Settled only when the facilitator returns a transaction</li><li>The network fee is paid by the seller's fee payer</li><li>The buyer needs USDC only, no SOL</li></ul></div>
+    <div class="mock"><div class="mh"><b>Ledger</b><span class="stamp">3 SETTLED</span></div>
+      <ul class="rcp">
+        <li><b>echo · 0.001000 USDC</b><a data-tx="0" href="#proof">Open ↗</a><small data-sigshort="0">…</small><small>10,001 lamports</small></li>
+        <li><b>echo · 0.001000 USDC</b><a data-tx="1" href="#proof">Open ↗</a><small data-sigshort="1">…</small><small>10,001 lamports</small></li>
+        <li><b>echo · 0.001000 USDC</b><a data-tx="2" href="#proof">Open ↗</a><small data-sigshort="2">…</small><small>10,001 lamports</small></li>
+        <li class="tot"><b>Total 0.003000 USDC</b><span></span><small>Fee payer 8LDW…9RUP</small><small></small></li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section class="sec" id="sides"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>⇄</b>Two sides</div><h2>Two sides of one payment.</h2></div>
+    <p>Each side gets what it needs and nothing it has to trust blindly.</p></div>
+  <div class="grid2">
+    <div class="panel side2"><div class="ph photo" style="--img:url(/img/builders.jpg)" role="img" aria-label="Hands on a laptop that shows a dark code editor, with bracelets on one wrist"></div>
+      <div class="eyebrow"><b>$</b>For tool builders</div><h3 style="margin:18px 0 14px;font-size:30px">Get paid per call.</h3>
+      <ul class="checks"><li>Price any MCP tool in USDC, per call</li><li>Paid only after the tool succeeds</li><li>A failed or slow tool is never charged</li><li>A public manifest lists each tool, price and pay-to address</li><li>An earnings ledger with a signature on every row</li></ul>
+      <a class="btn sm" href="/seller"><span>Sell a tool</span><i>→</i></a></div>
+    <div class="panel side2"><div class="ph photo" style="--img:url(/img/owners.jpg)" role="img" aria-label="One hand holding a pencil over a small notebook and the other on a calculator, beside printed charts, a keyboard and a laptop on a stand"></div>
+      <div class="eyebrow"><b>▶</b>For agent owners</div><h3 style="margin:18px 0 14px;font-size:30px">Spend only what you set.</h3>
+      <ul class="checks"><li>A hard budget: per call, total and expiry</li><li>An allowlist that names the address each tool may be paid at</li><li>A stop button, in a local dashboard</li><li>USDC only: the buyer needs no SOL</li><li>Works with any MCP client over stdio</li></ul>
+      <a class="btn sm" href="/buyer"><span>Run an agent on a budget</span><i>→</i></a></div>
+  </div>
+</div></section>
+
+<section class="sec" id="numbers"><div class="wrap">
+  <div class="numbers">
+    <div><b><span data-count="8">8</span></b><span>named refusal rules, checked before anything is signed</span></div>
+    <div><b><span data-count="3">3</span> of 3</b><span>mainnet payments settled in the last test round</span></div>
+    <div><b>10,001</b><span>lamports of network fee per settled call, paid by the seller</span></div>
+    <div><b>0 SOL</b><span>needed by the buyer, who holds USDC only</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="try"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>▶</b>Try the budget</div><h2>Watch it refuse.</h2></div>
+    <p>The same rules the proxy applies, run in this page. Spend the budget, call a tool that is not on the allowlist, then press stop.</p></div>
+  <div class="panel" data-sim></div>
+</div></section>
+
+<section class="sec" id="rules"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>■</b>Guardrails</div><h2>Eight ways a call gets refused.</h2></div>
+    <p>Checked before the payment is signed. The amount is written to disk before the payment leaves the process, so a crash cannot make the budget forget a spend.</p></div>
+  <div class="grid4">
+    <div class="rule8"><code>over_total_cap</code><p>The call would take spending past the total budget.</p></div>
+    <div class="rule8"><code>over_per_call_cap</code><p>One call costs more than the per-call cap.</p></div>
+    <div class="rule8"><code>unknown_tool</code><p>The tool is not on the allowlist.</p></div>
+    <div class="rule8"><code>payee_not_allowed</code><p>The seller asked to be paid at an address the allowlist does not name.</p></div>
+    <div class="rule8"><code>budget_expired</code><p>The budget's expiry time has passed.</p></div>
+    <div class="rule8"><code>killed</code><p>The stop button was pressed. Nothing more is signed.</p></div>
+    <div class="rule8"><code>invalid_amount</code><p>The price the seller asked for is not a valid amount.</p></div>
+    <div class="rule8"><code>unsupported_requirements</code><p>The seller's payment terms are not ones the proxy supports.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="plan"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>$</b>Budget planner</div><h2>See what a budget buys before you set it.</h2></div>
+    <p>Buyers need USDC only. The seller's fee payer covers the network fee, about 10,001 lamports per settled call.</p></div>
+  <div class="panel" data-calc><div class="grid2">
+    <div><div class="row2"><div class="field"><label for="c-total">Total budget (USD)</label><input id="c-total" name="total" value="1.00" inputmode="decimal"></div>
+      <div class="field"><label for="c-price">Price per call (USD)</label><input id="c-price" name="price" value="0.005" inputmode="decimal"></div></div>
+      <p class="note" data-left></p></div>
+    <div><label>The agent can make</label><div class="big" data-out></div></div></div></div>
+</div></section>
+
+<section class="sec" id="proof"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b><svg class="tick" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></b>Mainnet proof</div><h2>Three payments settled on Solana mainnet.</h2></div>
+    <p>A test round on Solana mainnet through the buyer command line and a seller, with a $0.003 budget. Each call paid 0.001 USDC, and spending ended exactly at the budget.</p></div>
+  <div class="tbl" data-proof></div>
+  <p class="note">Test wallets, throwaway keys, small amounts. The tool was a trivial echo, so the payment path was tested without touching any CoinGecko data.</p>
+</div></section>
+
+<section class="sec" id="tools"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>▤</b>Demo tools</div><h2>Three tools you can sell today.</h2></div>
+    <p>Example tools built on CoinGecko on-chain data for Solana.</p></div>
+  <div class="grid3">
+    <div class="panel tool"><span class="price">$0.005</span><code>token_risk_brief</code><p>Liquidity, concentration, pool age, turnover, FDV to liquidity, flags and a 0-100 screening score for a Solana token.</p></div>
+    <div class="panel tool"><span class="price">$0.005</span><code>pool_momentum</code><p>Return, realised volatility, max drawdown and volume trend, plus data-quality flags for gaps and stale candles.</p></div>
+    <div class="panel tool"><span class="price">$0.01</span><code>trending_screen</code><p>Trending pools above a liquidity and volume floor, with notes such as a 24-hour move over 300%.</p></div>
+  </div>
+  <p class="note">Powered by CoinGecko API. On-chain data provided by GeckoTerminal.</p>
+</div></section>
+
+<section class="sec" id="stack"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>◧</b>Stack</div><h2>What it is built with</h2></div>
+    <p>Each item below is a package, program or service the repository uses today.</p></div>
+  <div class="grid3">
+    <div class="panel stackcard"><div class="lab">Payments</div><h3>x402 and USDC</h3><p class="mut">The x402 <span class="mono">exact</span> scheme and the Pennyweight <span class="mono">vault</span> scheme, with USDC on Solana.</p><p class="note mono">@x402/core · @x402/svm · @x402/mcp</p></div>
+    <div class="panel stackcard"><div class="lab">Agents</div><h3>Model Context Protocol</h3><p class="mut">Paid tools, the buyer proxy and the wallet MCP are all MCP servers.</p><p class="note mono">@modelcontextprotocol/sdk</p></div>
+    <div class="panel stackcard"><div class="lab">On-chain</div><h3>Solana</h3><p class="mut">Native Rust programs for the vault and the registry, with a TypeScript client.</p><p class="note mono">solana-program · @solana/kit · @solana-program/token</p></div>
+    <div class="panel stackcard"><div class="lab">Data</div><h3>CoinGecko API</h3><p class="mut">On-chain endpoints for Solana, with GeckoTerminal data.</p><p class="note"><a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener">Powered by CoinGecko API</a> · <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">On-chain data provided by GeckoTerminal</a></p></div>
+    <div class="panel stackcard"><div class="lab">Build</div><h3>TypeScript and Node.js</h3><p class="mut">Vitest for the TypeScript tests, and Rust tests that run the programs in an in-process Solana VM.</p><p class="note mono">typescript · tsx · vitest · litesvm</p></div>
+    <div class="panel stackcard"><div class="lab">Hosting</div><h3>Vercel</h3><p class="mut">The website is static files served from Vercel.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="limits"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>!</b>Plain limits</div><h2>What the budget is, and is not.</h2></div>
+    <p>A payments tool should say where its guarantees end.</p></div>
+  <div class="grid3">
+    <div class="panel"><h3>The proxy enforces it</h3><p class="mut">With the <span class="mono">exact</span> payment scheme the cap is held by the proxy, not by the chain. The on-chain bound is the paying wallet's balance, so keep that wallet small.</p></div>
+    <div class="panel"><h3>Tools are time-boxed</h3><p class="mut">A signed Solana payment stays valid for about 20 seconds after verification, so a seller stops any tool at 15 seconds and does not charge for it.</p></div>
+    <div class="panel"><h3>Settled means a signature</h3><p class="mut">A payment counts as settled only when the facilitator returns a transaction. A failed settlement holds the amount for 150 seconds, then releases it.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>?</b>Questions</div><h2>Straight answers.</h2></div><p></p></div>
+  <div class="faq">
+    <details><summary>Does the agent need SOL?</summary><div class="ans">No. The buyer holds USDC only. The seller's fee payer covers the network fee, about 10,001 lamports per settled call.</div></details>
+    <details><summary>Who enforces the budget?</summary><div class="ans">The buyer proxy, before anything is signed. It is not an on-chain limit: the on-chain bound is the balance of the paying wallet, so fund that wallet with an amount you can afford to lose.</div></details>
+    <details><summary>What if the tool fails or is slow?</summary><div class="ans">The buyer is not charged. A tool that throws, returns an error or runs past 15 seconds ends before settlement. If a signed payment fails to settle, the amount stays held for 150 seconds and is then released.</div></details>
+    <details><summary>Which network and token?</summary><div class="ans">Solana mainnet and USDC, using the x402 <span class="mono">exact</span> scheme. The facilitator runs inside the seller's own process.</div></details>
+    <details><summary>Where does the demo data come from?</summary><div class="ans">CoinGecko's Pro on-chain endpoints for Solana. Results are computed, attributed, cached in memory for 30 seconds and never stored. Sellers use their own CoinGecko plan, and the project does not resell raw API access.</div></details>
+    <details><summary>Does this website move money?</summary><div class="ans">No. The simulator and the planner run in your browser, with no wallet and no network. The only links out are Solscan pages for the real test transactions, plus GitHub in the header and footer.</div></details>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="cta photo" style="--img:url(/img/cta.jpg)">
+    <span role="img" aria-label="Two people sitting side by side at desks in a bright office, one of them smiling, with a third person in the background" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
+    <div><h2>Start with the quickstart.</h2><p style="margin:14px 0 0">Two commands to sell a tool, one to buy it on a budget.</p></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn light" href="/docs#quickstart"><span>Quickstart</span><i>→</i></a><a class="btn ghost" href="/seller"><span>Sell a tool</span></a></div>
+  </div>
+</div></section>
+
+<div id="foot"></div>
+<script src="/site.js"></script>
+</body>
+</html>
+

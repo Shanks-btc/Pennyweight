@@ -1,0 +1,1 @@
+{ "name": "@pennyweight/facilitator", "version": "0.1.0", "type": "module", "main": "src/index.ts", "bin": { "pennyweight-facilitator": "bin/pennyweight-facilitator.mjs" }, "license": "MIT" }

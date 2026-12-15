@@ -1,0 +1,393 @@
+{
+  "cluster": "devnet",
+  "date": "2026-12-15T07:31:28Z",
+  "programs": {
+    "pennyweight_registry": {
+      "programId": "5fhJy9rreM36XM7jeob5AWkXNF3NbjNmPgYa2egNUvQ7",
+      "deploySignature": "3vt2rnUEhoJQDyhxUgCzz66Qytp9WWT1nHowiRpnxQKbWwiYnsiJNs7kgerkqB8SEfwQY524pc5gtmHKZ8JkJUVg",
+      "soBytes": 34936,
+      "executable": true,
+      "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "deployedSlot": 533267540,
+      "programDataBytes": 34981,
+      "upgradeAuthority": "6QC8...w9XG",
+      "explorer": {
+        "program": "https://explorer.solana.com/address/5fhJy9rreM36XM7jeob5AWkXNF3NbjNmPgYa2egNUvQ7?cluster=devnet",
+        "deployTransaction": "https://explorer.solana.com/tx/3vt2rnUEhoJQDyhxUgCzz66Qytp9WWT1nHowiRpnxQKbWwiYnsiJNs7kgerkqB8SEfwQY524pc5gtmHKZ8JkJUVg?cluster=devnet"
+      }
+    },
+    "pennyweight_vault": {
+      "programId": "9HEp9CJQXLKxKa78QsJMSLz59bAWxKYAe8sdvK4XBS5Z",
+      "deploySignature": "5hiX88TuafmCf4ghzbc12jC9GjtR8b6qH7WJHwXQ7WunXWi4EgYRGoNm2MT47PRDuLfNkfmghjBTBHvhcPH3kt5c",
+      "soBytes": 52320,
+      "executable": true,
+      "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "deployedSlot": 533267764,
+      "programDataBytes": 52365,
+      "upgradeAuthority": "6QC8...w9XG",
+      "explorer": {
+        "program": "https://explorer.solana.com/address/9HEp9CJQXLKxKa78QsJMSLz59bAWxKYAe8sdvK4XBS5Z?cluster=devnet",
+        "deployTransaction": "https://explorer.solana.com/tx/5hiX88TuafmCf4ghzbc12jC9GjtR8b6qH7WJHwXQ7WunXWi4EgYRGoNm2MT47PRDuLfNkfmghjBTBHvhcPH3kt5c?cluster=devnet"
+      }
+    }
+  },
+  "endToEnd": {
+    "date": "2026-12-15T07:33:51.934Z",
+    "testMint": "7m1QkYtCz374d9LAfrRg4YNbtkEB7wc8zfzoCuBYfneS",
+    "toolAccount": "5pZhBqCZxqwQvMnefvtdtx6y5wYhCUHrLumzeMVhudNh",
+    "budgetAccount": "AF8fWsruZMThLM2wQQMMdyDtXNa4p8VcBjRBzejpRkSy",
+    "setup": {
+      "registerTool": "66wbhbHwF7okSLVJeSZhbunJ67HrVnS7fdi4Y4Z7R7LKQtvtR6w5jznMQJixuhSgHnYSVxSqMankDDgjHg1w4AhN",
+      "createBudget": "4LzSHonGb67gAqr3DQ6U2E5F9hdxy2USYFb8WQbeVshQFSfMzsGCjWbTYimLW5ngnyR5A2f5C99LDiR4dWXuDsSq",
+      "deposit": "4iud5waK3RvCfkjWCmseUgxPEgPDQPRV5qeb8yRz7qGYtMcKTpcdHqRF1oCNvSmLX65TytRPFLQs7NCfv4mYUydP"
+    },
+    "settlements": [
+      {
+        "signature": "3j9f4LwxTXkhcPBtBJgScZMZQtCbwjAnQ9DsfTW2BfoeWgnvwE7DUDt68H432UxrRpqGGA22CFyyeMe15ciM2XmN",
+        "slot": 533268326,
+        "blockTime": "2026-12-15T07:33:40.000Z",
+        "feeLamports": 10094,
+        "succeeded": true,
+        "invokedVaultProgram": true,
+        "payeeReceived": "1000",
+        "vaultPaid": "1000",
+        "explorer": "https://explorer.solana.com/tx/3j9f4LwxTXkhcPBtBJgScZMZQtCbwjAnQ9DsfTW2BfoeWgnvwE7DUDt68H432UxrRpqGGA22CFyyeMe15ciM2XmN?cluster=devnet"
+      },
+      {
+        "signature": "8M9K9fnCwLekUbh1VK7z1whEFG7i5snftG67BkNw2s3XMtjqFFdSo9QeHdzQEu2yG8xJkWZ2rquvS57K4EPkKoQ",
+        "slot": 533268341,
+        "blockTime": "2026-12-15T07:33:44.000Z",
+        "feeLamports": 10084,
+        "succeeded": true,
+        "invokedVaultProgram": true,
+        "payeeReceived": "1000",
+        "vaultPaid": "1000",
+        "explorer": "https://explorer.solana.com/tx/8M9K9fnCwLekUbh1VK7z1whEFG7i5snftG67BkNw2s3XMtjqFFdSo9QeHdzQEu2yG8xJkWZ2rquvS57K4EPkKoQ?cluster=devnet"
+      },
+      {
+        "signature": "5Nes2T1rt5ZTLNwd7522mRmn3zhRBujDAsHPcxhLKEyxe6FoHJE31VwTcytxPckt9iZCA7BDxgqGi4iRX8noKSzG",
+        "slot": 533268356,
+        "blockTime": "2026-12-15T07:33:48.000Z",
+        "feeLamports": 10045,
+        "succeeded": true,
+        "invokedVaultProgram": true,
+        "payeeReceived": "1000",
+        "vaultPaid": "1000",
+        "explorer": "https://explorer.solana.com/tx/5Nes2T1rt5ZTLNwd7522mRmn3zhRBujDAsHPcxhLKEyxe6FoHJE31VwTcytxPckt9iZCA7BDxgqGi4iRX8noKSzG?cluster=devnet"
+      }
+    ],
+    "budget": {
+      "owner": "2x2x...wkiD",
+      "agent": "JAiK...Yh84",
+      "mint": "7m1QkYtCz374d9LAfrRg4YNbtkEB7wc8zfzoCuBYfneS",
+      "budgetId": "1797320006624",
+      "totalCap": "3000",
+      "perCallCap": "2000",
+      "spent": "3000",
+      "callCount": "3",
+      "expiresAt": "2026-12-15T08:33:26.000Z",
+      "killed": false,
+      "allowedSellers": [
+        "3GUo...Mi6Z"
+      ],
+      "vaultBalance": "2000"
+    },
+    "refusals": [
+      {
+        "what": "4th call through the proxy",
+        "layer": "proxy",
+        "error": "over_total_cap"
+      },
+      {
+        "what": "4th payment",
+        "layer": "program",
+        "error": "OverTotalCap"
+      },
+      {
+        "what": "wrong price (999)",
+        "layer": "program",
+        "error": "InvalidAmount"
+      },
+      {
+        "what": "wrong payee",
+        "layer": "program",
+        "error": "PayeeNotAllowed"
+      }
+    ],
+    "toolRuns": 3,
+    "explorer": {
+      "budgetAccount": "https://explorer.solana.com/address/AF8fWsruZMThLM2wQQMMdyDtXNa4p8VcBjRBzejpRkSy?cluster=devnet",
+      "toolAccount": "https://explorer.solana.com/address/5pZhBqCZxqwQvMnefvtdtx6y5wYhCUHrLumzeMVhudNh?cluster=devnet",
+      "testMint": "https://explorer.solana.com/address/7m1QkYtCz374d9LAfrRg4YNbtkEB7wc8zfzoCuBYfneS?cluster=devnet",
+      "setup": {
+        "registerTool": "https://explorer.solana.com/tx/66wbhbHwF7okSLVJeSZhbunJ67HrVnS7fdi4Y4Z7R7LKQtvtR6w5jznMQJixuhSgHnYSVxSqMankDDgjHg1w4AhN?cluster=devnet",
+        "createBudget": "https://explorer.solana.com/tx/4LzSHonGb67gAqr3DQ6U2E5F9hdxy2USYFb8WQbeVshQFSfMzsGCjWbTYimLW5ngnyR5A2f5C99LDiR4dWXuDsSq?cluster=devnet",
+        "deposit": "https://explorer.solana.com/tx/4iud5waK3RvCfkjWCmseUgxPEgPDQPRV5qeb8yRz7qGYtMcKTpcdHqRF1oCNvSmLX65TytRPFLQs7NCfv4mYUydP?cluster=devnet"
+      }
+    }
+  },
+  "demo": {
+    "testMint": "7m1QkYtCz374d9LAfrRg4YNbtkEB7wc8zfzoCuBYfneS",
+    "toolAccount": "9bV9pThyFfCpFmm4fuWfSk6WcF3F9jCZYs83j9U1yULk",
+    "budgetAccount": "14GiENxQtok6PRR6GNKYo9UN9nsPKzUBnKtmRby1w4dC",
+    "setup": {
+      "registerTool": "2awVwkBE7e66krabF5o19wjUJCobqZFDQyufC7isLXiQdSm41AHX3iyzCsuUM7LFv1z6v3fUqUn9gTC8Qnjdsf3n",
+      "createBudget": "2azAi7oo6ZJVja9V6JgCaKAsZG7y1sggkDarbf1eN8oqccuaYWpPnk2BGofGp1G6W1ZLBfRMF3abUkraGWYyGxdo",
+      "deposit": "4rBRwNm2m9oatyn8xsjXe5J1nxYncFeaavpLxVmUrfhbbCRynea3AYhNdXWcUhwyq7Wq5Hp1QU8kL9PdH8wdJcpN"
+    },
+    "payments": [
+      {
+        "signature": "2SLkm8qqVf47AyEiqruSzuy3B7mVmuWc9RMJRTZYEUDfuoHaTnFoJmQeRB6Zx8n13oYWP6URHQYcwhdL4YjTDqm",
+        "slot": 533268065,
+        "blockTime": "2026-12-15T07:32:38.000Z",
+        "feeLamports": 10000,
+        "succeeded": true,
+        "invokedVaultProgram": true,
+        "payeeReceived": "1000",
+        "vaultPaid": "1000",
+        "explorer": "https://explorer.solana.com/tx/2SLkm8qqVf47AyEiqruSzuy3B7mVmuWc9RMJRTZYEUDfuoHaTnFoJmQeRB6Zx8n13oYWP6URHQYcwhdL4YjTDqm?cluster=devnet"
+      },
+      {
+        "signature": "5oiiaH93uCJ8EmEJSKdtFRtTFTyQQJGPBXTbAubv7anQRDgNGVMSi2KDgnhB4S49iJeTFp25z82uWoFpb8m8maDV",
+        "slot": 533268075,
+        "blockTime": "2026-12-15T07:32:40.000Z",
+        "feeLamports": 10000,
+        "succeeded": true,
+        "invokedVaultProgram": true,
+        "payeeReceived": "1000",
+        "vaultPaid": "1000",
+        "explorer": "https://explorer.solana.com/tx/5oiiaH93uCJ8EmEJSKdtFRtTFTyQQJGPBXTbAubv7anQRDgNGVMSi2KDgnhB4S49iJeTFp25z82uWoFpb8m8maDV?cluster=devnet"
+      },
+      {
+        "signature": "3bQ6bTNG4fajPSayd8KaAw2h8TMEHQ1xYGonztKgvY8KBpgpp8Az6AqJUTBzWZ2ZHnRpAteSwmWFM4G6C4jDVyxE",
+        "slot": 533268082,
+        "blockTime": "2026-12-15T07:32:42.000Z",
+        "feeLamports": 10000,
+        "succeeded": true,
+        "invokedVaultProgram": true,
+        "payeeReceived": "1000",
+        "vaultPaid": "1000",
+        "explorer": "https://explorer.solana.com/tx/3bQ6bTNG4fajPSayd8KaAw2h8TMEHQ1xYGonztKgvY8KBpgpp8Az6AqJUTBzWZ2ZHnRpAteSwmWFM4G6C4jDVyxE?cluster=devnet"
+      }
+    ],
+    "kill": "5P6qwuJ36SEREqwJgRv7vR3JgVZ5LegrD1SmThfXVaXovgeiMs5KvVGwX4KkD8tMaCw9aAdjjctsbay1qpWnqwhw",
+    "withdrawAndClose": "3AZK4etUf8Q3xZNUbqkCQgUtoCSN2wcvCq45PmRTTQshJL3ME6twfDiHSWkpFGnv1tFgmytP5BF7UkPX1QJn7LrV",
+    "budgetClosedAfterWithdraw": true,
+    "explorer": {
+      "budgetAccount": "https://explorer.solana.com/address/14GiENxQtok6PRR6GNKYo9UN9nsPKzUBnKtmRby1w4dC?cluster=devnet",
+      "toolAccount": "https://explorer.solana.com/address/9bV9pThyFfCpFmm4fuWfSk6WcF3F9jCZYs83j9U1yULk?cluster=devnet",
+      "setup": {
+        "registerTool": "https://explorer.solana.com/tx/2awVwkBE7e66krabF5o19wjUJCobqZFDQyufC7isLXiQdSm41AHX3iyzCsuUM7LFv1z6v3fUqUn9gTC8Qnjdsf3n?cluster=devnet",
+        "createBudget": "https://explorer.solana.com/tx/2azAi7oo6ZJVja9V6JgCaKAsZG7y1sggkDarbf1eN8oqccuaYWpPnk2BGofGp1G6W1ZLBfRMF3abUkraGWYyGxdo?cluster=devnet",
+        "deposit": "https://explorer.solana.com/tx/4rBRwNm2m9oatyn8xsjXe5J1nxYncFeaavpLxVmUrfhbbCRynea3AYhNdXWcUhwyq7Wq5Hp1QU8kL9PdH8wdJcpN?cluster=devnet"
+      },
+      "kill": "https://explorer.solana.com/tx/5P6qwuJ36SEREqwJgRv7vR3JgVZ5LegrD1SmThfXVaXovgeiMs5KvVGwX4KkD8tMaCw9aAdjjctsbay1qpWnqwhw?cluster=devnet",
+      "withdrawAndClose": "https://explorer.solana.com/tx/3AZK4etUf8Q3xZNUbqkCQgUtoCSN2wcvCq45PmRTTQshJL3ME6twfDiHSWkpFGnv1tFgmytP5BF7UkPX1QJn7LrV?cluster=devnet"
+    }
+  },
+  "refusals": [
+    {
+      "run": "end-to-end",
+      "what": "4th call through the proxy",
+      "layer": "proxy",
+      "error": "over_total_cap"
+    },
+    {
+      "run": "end-to-end",
+      "what": "4th payment",
+      "layer": "program",
+      "error": "OverTotalCap"
+    },
+    {
+      "run": "end-to-end",
+      "what": "wrong price (999)",
+      "layer": "program",
+      "error": "InvalidAmount"
+    },
+    {
+      "run": "end-to-end",
+      "what": "wrong payee",
+      "layer": "program",
+      "error": "PayeeNotAllowed"
+    },
+    {
+      "run": "demo",
+      "what": "4th payment",
+      "layer": "program",
+      "error": "OverTotalCap"
+    },
+    {
+      "run": "demo",
+      "what": "wrong price (999)",
+      "layer": "program",
+      "error": "InvalidAmount"
+    },
+    {
+      "run": "demo",
+      "what": "wrong payee",
+      "layer": "program",
+      "error": "PayeeNotAllowed"
+    },
+    {
+      "run": "demo",
+      "what": "payment after kill",
+      "layer": "program",
+      "error": "Killed"
+    }
+  ],
+  "verifiedFromChain": {
+    "date": "2026-12-15T07:38:39.148Z",
+    "commitment": "finalized",
+    "script": "scripts/devnet-verify.ts"
+  },
+  "coingeckoEndToEnd": {
+    "date": "2026-12-15T13:06:18.493Z",
+    "testMint": "7m1QkYtCz374d9LAfrRg4YNbtkEB7wc8zfzoCuBYfneS",
+    "budgetAccount": "HzW69ngBmd39A9YsFNH6m6zXgXa3SwD9prpkebwvuxJa",
+    "tools": [
+      {
+        "name": "token_risk_brief",
+        "priceBaseUnits": "5000",
+        "registryAccount": "EP9by4TzNoubyHjHE6yuQecF3T7PU6S3mDuL7BiGBvAQ"
+      },
+      {
+        "name": "pool_momentum",
+        "priceBaseUnits": "5000",
+        "registryAccount": "HDLeoy9AkLQKTeiS85a8p7UVQi3DSyQyz4nwzUN2o9HB"
+      },
+      {
+        "name": "trending_screen",
+        "priceBaseUnits": "10000",
+        "registryAccount": "6DRHi62GiCvtiVs8YVEmyPtHkD54dWCKQhcYXyQEEuBf"
+      }
+    ],
+    "setup": {
+      "registerTools": {
+        "token_risk_brief": "47VVc9skJHaNp3xXMajuLfn88inBmsqByVfcMX9UXz9WPhq9zTH5HG7s3upepAMR3bn63BPaCXYcMVMxfkBsVPBo",
+        "pool_momentum": "3P26Y3dMGqXPFFrpcxeRzTfYWwCr4n3EXPKhwipipu7Uy2fTtUiNmvEabeyBfdqqWts3iHZstzquFNtytQT4kBw1",
+        "trending_screen": "2vQtiuzhYkBTqYPuuPJB2kMJb9Nav9XyBkLNPN4169ZgwcAvKU8B192DRnCC8d2UAxEe9jasP2apcpQeKfu7xMAq"
+      },
+      "createBudget": "5U9euEVyQiM6g9qbPzWmDdmUy4wF2DdXbyus7p5EWZ9jPj8rPgMw8xfubajJmLpQXdT42pgmuWQLqZictiQVcDur",
+      "deposit": "UvxD34WQygSnWmEgdXiG9iXf3hS2ARmWqf1Ro5cYbj1XA1SdDxZj2k3iMQk8NKHkJpjBDxo7EWUPScKjStzagpC"
+    },
+    "calls": [
+      {
+        "tool": "token_risk_brief",
+        "amount": "5000",
+        "signature": "5G7DAdjFAMyEHVwXafM49t4WNq2tfWCu4H2QnGQY9YGcSeG7ZkpRN8eZEyF1NyBxsbEsD2nCsqJHV1iLbNKwUo3C",
+        "responseBytes": 677,
+        "attribution": [
+          "Powered by CoinGecko",
+          "On-chain data provided by GeckoTerminal"
+        ],
+        "explorer": "https://explorer.solana.com/tx/5G7DAdjFAMyEHVwXafM49t4WNq2tfWCu4H2QnGQY9YGcSeG7ZkpRN8eZEyF1NyBxsbEsD2nCsqJHV1iLbNKwUo3C?cluster=devnet",
+        "chain": {
+          "tool": "token_risk_brief",
+          "signature": "5G7DAdjFAMyEHVwXafM49t4WNq2tfWCu4H2QnGQY9YGcSeG7ZkpRN8eZEyF1NyBxsbEsD2nCsqJHV1iLbNKwUo3C",
+          "payeeReceived": "5000",
+          "vaultPaid": "5000"
+        }
+      },
+      {
+        "tool": "pool_momentum",
+        "amount": "5000",
+        "signature": "3yNEd7BpjtDmTmH67fv5qmScgeeYZjAp41rLva317nLavP2fS8AfPC3H2tPK6LPXfF9TzYr8FnyRD2wA4t9s9MtG",
+        "responseBytes": 504,
+        "attribution": [
+          "Powered by CoinGecko",
+          "On-chain data provided by GeckoTerminal"
+        ],
+        "explorer": "https://explorer.solana.com/tx/3yNEd7BpjtDmTmH67fv5qmScgeeYZjAp41rLva317nLavP2fS8AfPC3H2tPK6LPXfF9TzYr8FnyRD2wA4t9s9MtG?cluster=devnet",
+        "chain": {
+          "tool": "pool_momentum",
+          "signature": "3yNEd7BpjtDmTmH67fv5qmScgeeYZjAp41rLva317nLavP2fS8AfPC3H2tPK6LPXfF9TzYr8FnyRD2wA4t9s9MtG",
+          "payeeReceived": "5000",
+          "vaultPaid": "5000"
+        }
+      },
+      {
+        "tool": "trending_screen",
+        "amount": "10000",
+        "signature": "2sjVw2wr1gtC3iQWbAhcpmy1PnnfsvqMiMtyDpLf39L6XpcR3ihUtmpnRPynQ9HwShZYgAMTPStdTnbhbMKVkba9",
+        "responseBytes": 1258,
+        "attribution": [
+          "Powered by CoinGecko",
+          "On-chain data provided by GeckoTerminal"
+        ],
+        "explorer": "https://explorer.solana.com/tx/2sjVw2wr1gtC3iQWbAhcpmy1PnnfsvqMiMtyDpLf39L6XpcR3ihUtmpnRPynQ9HwShZYgAMTPStdTnbhbMKVkba9?cluster=devnet",
+        "chain": {
+          "tool": "trending_screen",
+          "signature": "2sjVw2wr1gtC3iQWbAhcpmy1PnnfsvqMiMtyDpLf39L6XpcR3ihUtmpnRPynQ9HwShZYgAMTPStdTnbhbMKVkba9",
+          "payeeReceived": "10000",
+          "vaultPaid": "10000"
+        }
+      }
+    ],
+    "budget": {
+      "totalCap": "20000",
+      "perCallCap": "10000",
+      "spent": "20000",
+      "callCount": "3",
+      "killed": false,
+      "expiresAt": "1797343526",
+      "vaultBalance": "0"
+    },
+    "refusals": [
+      {
+        "what": "4th call through the proxy (token_risk_brief)",
+        "layer": "proxy",
+        "error": "over_total_cap"
+      }
+    ],
+    "counters": {
+      "paidCalls": 3,
+      "coingeckoRequests": 3,
+      "sellerEarningsRows": 3,
+      "facilitatorVerifyOk": 3,
+      "facilitatorSettleOk": 3
+    },
+    "chainChecked": [
+      {
+        "tool": "token_risk_brief",
+        "signature": "5G7DAdjFAMyEHVwXafM49t4WNq2tfWCu4H2QnGQY9YGcSeG7ZkpRN8eZEyF1NyBxsbEsD2nCsqJHV1iLbNKwUo3C",
+        "slot": 533351520,
+        "blockTime": "2026-12-15T13:06:08.000Z",
+        "feeLamports": 10075,
+        "succeeded": true,
+        "invokedVaultProgram": true,
+        "payeeReceived": "5000",
+        "vaultPaid": "5000",
+        "explorer": "https://explorer.solana.com/tx/5G7DAdjFAMyEHVwXafM49t4WNq2tfWCu4H2QnGQY9YGcSeG7ZkpRN8eZEyF1NyBxsbEsD2nCsqJHV1iLbNKwUo3C?cluster=devnet"
+      },
+      {
+        "tool": "pool_momentum",
+        "signature": "3yNEd7BpjtDmTmH67fv5qmScgeeYZjAp41rLva317nLavP2fS8AfPC3H2tPK6LPXfF9TzYr8FnyRD2wA4t9s9MtG",
+        "slot": 533351537,
+        "blockTime": "2026-12-15T13:06:12.000Z",
+        "feeLamports": 10052,
+        "succeeded": true,
+        "invokedVaultProgram": true,
+        "payeeReceived": "5000",
+        "vaultPaid": "5000",
+        "explorer": "https://explorer.solana.com/tx/3yNEd7BpjtDmTmH67fv5qmScgeeYZjAp41rLva317nLavP2fS8AfPC3H2tPK6LPXfF9TzYr8FnyRD2wA4t9s9MtG?cluster=devnet"
+      },
+      {
+        "tool": "trending_screen",
+        "signature": "2sjVw2wr1gtC3iQWbAhcpmy1PnnfsvqMiMtyDpLf39L6XpcR3ihUtmpnRPynQ9HwShZYgAMTPStdTnbhbMKVkba9",
+        "slot": 533351549,
+        "blockTime": "2026-12-15T13:06:15.000Z",
+        "feeLamports": 10045,
+        "succeeded": true,
+        "invokedVaultProgram": true,
+        "payeeReceived": "10000",
+        "vaultPaid": "10000",
+        "explorer": "https://explorer.solana.com/tx/2sjVw2wr1gtC3iQWbAhcpmy1PnnfsvqMiMtyDpLf39L6XpcR3ihUtmpnRPynQ9HwShZYgAMTPStdTnbhbMKVkba9?cluster=devnet"
+      }
+    ],
+    "verifiedFromChain": {
+      "date": "2026-12-15T13:07:14.269Z",
+      "commitment": "finalized",
+      "script": "scripts/devnet-verify.ts coingecko"
+    }
+  }
+}

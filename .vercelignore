@@ -1,0 +1,21 @@
+# Never upload secrets, keys, local state or dependencies to Vercel.
+.env
+.env.*
+.keys
+*.key
+id.json
+*keypair*.json
+.pennyweight
+*.jsonl
+node_modules
+coverage
+.vercel
+payer.json
+fee-payer.json
+keys
+
+# On-chain programs are never uploaded.
+programs/keys/
+programs/**/target/
+programs/**/.anchor/
+programs

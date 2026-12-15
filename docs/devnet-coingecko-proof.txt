@@ -1,0 +1,88 @@
+Pennyweight: three CoinGecko tools paid end to end on Solana DEVNET, 2026-12-15T13:05:04.043Z
+Data:    the tools read CoinGecko's live Pro API with the project owner's own CoinGecko key (one CoinGecko request per tool run).
+Payment: a throwaway devnet test token through the vault program. No real money, no mainnet transaction.
+Path:    agent -> buyer proxy (CLI) -> seller (CLI, packages/seller/src/cli.ts --devnet-vault) -> facilitator (CLI) -> vault program
+No CoinGecko response is stored in this file or in any other file by this run.
+vault program    9HEp9CJQXLKxKa78QsJMSLz59bAWxKYAe8sdvK4XBS5Z
+registry program 5fhJy9rreM36XM7jeob5AWkXNF3NbjNmPgYa2egNUvQ7
+owner 2x2x...wkiD  agent JAiK...Yh84  seller 3GUo...Mi6Z  fee payer EUHB...Kvct  test mint 7m1Q...fneS
+
+registry accounts: token_risk_brief EP9b...BvAQ (price 5000), pool_momentum HDLe...o9HB (price 5000), trending_screen 6DRH...EuBf (price 10000)
+budget account HzW6...uxJa: total cap 20000, per call cap 10000, deposit 20000, one seller, expires in 1 hour
+setup: register token_risk_brief: 47VVc9skJHaNp3xXMajuLfn88inBmsqByVfcMX9UXz9WPhq9zTH5HG7s3upepAMR3bn63BPaCXYcMVMxfkBsVPBo
+setup: register pool_momentum: 3P26Y3dMGqXPFFrpcxeRzTfYWwCr4n3EXPKhwipipu7Uy2fTtUiNmvEabeyBfdqqWts3iHZstzquFNtytQT4kBw1
+setup: register trending_screen: 2vQtiuzhYkBTqYPuuPJB2kMJb9Nav9XyBkLNPN4169ZgwcAvKU8B192DRnCC8d2UAxEe9jasP2apcpQeKfu7xMAq
+setup: create budget: 5U9euEVyQiM6g9qbPzWmDdmUy4wF2DdXbyus7p5EWZ9jPj8rPgMw8xfubajJmLpQXdT42pgmuWQLqZictiQVcDur
+setup: deposit 20000: UvxD34WQygSnWmEgdXiG9iXf3hS2ARmWqf1Ro5cYbj1XA1SdDxZj2k3iMQk8NKHkJpjBDxo7EWUPScKjStzagpC
+
+tools the agent sees: pennyweight_budget, pennyweight_kill, token_risk_brief, pool_momentum, trending_screen
+buyer proxy: budget 0.02, per call 0.01, paying only the seller's wallet
+
+call 1: token_risk_brief, paid 5000 base units (0.005 test token) through the vault
+  settlement 5G7DAdjFAMyEHVwXafM49t4WNq2tfWCu4H2QnGQY9YGcSeG7ZkpRN8eZEyF1NyBxsbEsD2nCsqJHV1iLbNKwUo3C
+  https://explorer.solana.com/tx/5G7DAdjFAMyEHVwXafM49t4WNq2tfWCu4H2QnGQY9YGcSeG7ZkpRN8eZEyF1NyBxsbEsD2nCsqJHV1iLbNKwUo3C?cluster=devnet
+  response 677 bytes; attribution returned: "Powered by CoinGecko", "On-chain data provided by GeckoTerminal"
+call 2: pool_momentum, paid 5000 base units (0.005 test token) through the vault
+  settlement 3yNEd7BpjtDmTmH67fv5qmScgeeYZjAp41rLva317nLavP2fS8AfPC3H2tPK6LPXfF9TzYr8FnyRD2wA4t9s9MtG
+  https://explorer.solana.com/tx/3yNEd7BpjtDmTmH67fv5qmScgeeYZjAp41rLva317nLavP2fS8AfPC3H2tPK6LPXfF9TzYr8FnyRD2wA4t9s9MtG?cluster=devnet
+  response 504 bytes; attribution returned: "Powered by CoinGecko", "On-chain data provided by GeckoTerminal"
+call 3: trending_screen, paid 10000 base units (0.01 test token) through the vault
+  settlement 2sjVw2wr1gtC3iQWbAhcpmy1PnnfsvqMiMtyDpLf39L6XpcR3ihUtmpnRPynQ9HwShZYgAMTPStdTnbhbMKVkba9
+  https://explorer.solana.com/tx/2sjVw2wr1gtC3iQWbAhcpmy1PnnfsvqMiMtyDpLf39L6XpcR3ihUtmpnRPynQ9HwShZYgAMTPStdTnbhbMKVkba9?cluster=devnet
+  response 1258 bytes; attribution returned: "Powered by CoinGecko", "On-chain data provided by GeckoTerminal"
+
+call 4: token_risk_brief again -> Payment refused by the proxy (over_total_cap): price 5000 would pass the total cap (remaining 0). Remaining budget 0.000000 test tokens.
+  refused by the PROXY (over_total_cap) before anything was signed; the facilitator was not asked and the tool made no CoinGecko request
+
+Counters (paid calls: 3)
+  CoinGecko requests made by the seller's tools during this run: 3
+    /api/v3/onchain/networks/solana/tokens/<address>/pools
+    /api/v3/onchain/networks/solana/pools/<address>/ohlcv/hour
+    /api/v3/onchain/networks/solana/trending_pools
+  seller earnings rows (settled): 3, facilitator verify ok: 3, settle ok: 3
+
+Checked on chain (getTransaction and the Budget account on devnet)
+  token_risk_brief: 5G7DAdjFAMyEHVwX...: succeeded, invoked the vault program, payee token account +5000, vault -5000
+  pool_momentum: 3yNEd7BpjtDmTmH6...: succeeded, invoked the vault program, payee token account +5000, vault -5000
+  trending_screen: 2sjVw2wr1gtC3iQW...: succeeded, invoked the vault program, payee token account +10000, vault -10000
+  Budget account: spent = 20000, call_count = 3, killed = false, total_cap = 20000, per_call_cap = 10000, vault balance = 0
+
+=== Re-checked straight from devnet RPC (scripts/devnet-verify.ts coingecko) ===
+checked 2026-12-15T13:07:12.675Z against the public devnet RPC (genesis EtWTRABZ...), commitment finalized
+
+  pennyweight_registry 5fhJy9rreM36XM7jeob5AWkXNF3NbjNmPgYa2egNUvQ7: executable on devnet
+  pennyweight_vault 9HEp9CJQXLKxKa78QsJMSLz59bAWxKYAe8sdvK4XBS5Z: executable on devnet
+
+Registry accounts (read from chain)
+  token_risk_brief  EP9b...BvAQ  price 5000 base units, payee 3GUo...Mi6Z, active
+  pool_momentum  HDLe...o9HB  price 5000 base units, payee 3GUo...Mi6Z, active
+  trending_screen  6DRH...EuBf  price 10000 base units, payee 3GUo...Mi6Z, active
+
+CoinGecko tool run: agent -> buyer proxy -> seller -> facilitator -> vault program (budget HzW6...uxJa)
+  token_risk_brief: 5G7DAdjFAMyEHVwX...KwUo3C  slot 533351520  2026-12-15T13:06:08.000Z  fee 10075 lamports
+    err = null; vault program 9HEp...BS5Z ran and succeeded; payee 3GUo...Mi6Z +5000, vault -5000 base units of the test mint
+    https://explorer.solana.com/tx/5G7DAdjFAMyEHVwXafM49t4WNq2tfWCu4H2QnGQY9YGcSeG7ZkpRN8eZEyF1NyBxsbEsD2nCsqJHV1iLbNKwUo3C?cluster=devnet
+  pool_momentum: 3yNEd7BpjtDmTmH6...9s9MtG  slot 533351537  2026-12-15T13:06:12.000Z  fee 10052 lamports
+    err = null; vault program 9HEp...BS5Z ran and succeeded; payee 3GUo...Mi6Z +5000, vault -5000 base units of the test mint
+    https://explorer.solana.com/tx/3yNEd7BpjtDmTmH67fv5qmScgeeYZjAp41rLva317nLavP2fS8AfPC3H2tPK6LPXfF9TzYr8FnyRD2wA4t9s9MtG?cluster=devnet
+  trending_screen: 2sjVw2wr1gtC3iQW...KVkba9  slot 533351549  2026-12-15T13:06:15.000Z  fee 10045 lamports
+    err = null; vault program 9HEp...BS5Z ran and succeeded; payee 3GUo...Mi6Z +10000, vault -10000 base units of the test mint
+    https://explorer.solana.com/tx/2sjVw2wr1gtC3iQWbAhcpmy1PnnfsvqMiMtyDpLf39L6XpcR3ihUtmpnRPynQ9HwShZYgAMTPStdTnbhbMKVkba9?cluster=devnet
+
+Budget account HzW6...uxJa, owned by the vault program, decoded from its on-chain bytes
+  owner          2x2x...wkiD
+  agent          JAiK...Yh84
+  mint           7m1Q...fneS
+  budgetId       1797339926512
+  totalCap       20000
+  perCallCap     10000
+  spent          20000
+  callCount      3
+  expiresAt      2026-12-15T14:05:26.000Z
+  killed         false
+  allowedSellers 3GUo...Mi6Z
+  vaultBalance   0
+  spent 20000 of 20000, 3 calls, nothing left in the vault: consistent with the settlements above
+
+Refusals (none became a transaction: the proxy stopped its call before anything was signed)
+  4th call through the proxy (token_risk_brief): refused by the PROXY with over_total_cap

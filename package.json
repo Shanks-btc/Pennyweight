@@ -1,0 +1,44 @@
+{
+  "name": "pennyweight",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Payments middleware for AI agents and MCP builders on Solana",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "demo": "tsx examples/demo-offline.ts",
+    "sell": "tsx packages/seller/src/cli.ts",
+    "buy": "tsx packages/buyer/src/cli.ts",
+    "web": "node packages/web/serve.mjs",
+    "wallet": "tsx packages/wallet-mcp/src/cli.ts",
+    "facilitator": "tsx packages/facilitator/src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@solana-program/system": "^0.16.0",
+    "@solana-program/token": "^0.18.0",
+    "@solana/kit": "^8.6.0",
+    "@x402/core": "^2.34.0",
+    "@x402/express": "^2.34.0",
+    "@x402/fetch": "^2.34.0",
+    "@x402/mcp": "^2.34.0",
+    "@x402/svm": "^2.34.0",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  }
+}

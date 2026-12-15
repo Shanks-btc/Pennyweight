@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f1e9">
+<title>Sell a tool · Pennyweight</title>
+<meta name="description" content="Put a per-call USDC price on an MCP tool and get paid on Solana.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body data-page="seller">
+<div id="nav"></div>
+
+<section class="phead"><div class="wrap">
+  <div class="eyebrow"><b>$</b>For MCP builders</div>
+  <h1>Put a price on a tool.</h1>
+  <p class="lede">Wrap an MCP tool with a per-call price in USDC. Agents pay before the tool runs and you are paid when it succeeds. A tool that throws, errors or runs past 15 seconds is not charged.</p>
+</div></section>
+
+<section class="sec" style="padding-top:60px"><div class="wrap">
+  <div class="grid2" data-seller-builder style="align-items:start">
+    <div class="panel">
+      <h3 style="margin-bottom:22px">Describe your tool</h3>
+      <div class="field"><label>Service name</label><input name="service" value="Token risk desk"></div>
+      <div class="row2">
+        <div class="field"><label>Tool name</label><input name="tool" value="token_risk_brief"></div>
+        <div class="field"><label>Price per call</label><input name="price" value="$0.005"></div>
+      </div>
+      <div class="field"><label>What it returns</label><input name="desc" value="Liquidity, concentration and a 0-100 screening score for a Solana token"></div>
+      <div class="field"><label>Your pay-to wallet</label><input name="payto" placeholder="Solana address that receives the USDC"></div>
+      <div data-warn style="font-size:13px"></div>
+      <p class="note">This page runs in your browser and sends nothing anywhere. It writes the config you run yourself.</p>
+    </div>
+    <div class="codebox-wrap" data-tabs>
+      <div class="tabs"><button data-t="lib">Library</button><button data-t="cli">Command line</button><button data-t="man">Manifest</button></div>
+      <div class="codebox" data-pane="lib"><pre id="out-lib"></pre></div>
+      <div class="codebox hide" data-pane="cli"><pre id="out-cli"></pre></div>
+      <div class="codebox hide" data-pane="man"><pre id="out-manifest"></pre></div>
+      <p class="note">The manifest is served at <span class="mono">/.well-known/pennyweight.json</span>. A buyer reads it to see each tool, its price and the address that must be paid, then puts that address on the allowlist.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>→</b>Per call</div><h2>What happens when an agent calls.</h2></div>
+    <p>The order is fixed, and it is the reason a failed tool costs the buyer nothing.</p></div>
+  <div class="grid4">
+    <div class="panel step"><span class="n">1 · VERIFY</span><h3>Check the payment</h3><p>The buyer's signed USDC payment is verified against the price and your address.</p></div>
+    <div class="panel step"><span class="n">2 · RUN</span><h3>Run the tool</h3><p>Up to 15 seconds. A throw, an error result or a timeout ends the call here, unpaid.</p></div>
+    <div class="panel step"><span class="n">3 · SETTLE</span><h3>Broadcast it</h3><p>Your facilitator submits the transaction. Its fee payer covers the network fee.</p></div>
+    <div class="panel step"><span class="n">4 · RECORD</span><h3>Write the earning</h3><p>A row with the transaction signature is added to your earnings ledger.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b><svg class="tick" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></b>Earnings</div><h2>Every row has a signature.</h2></div>
+    <p>Earnings are a local ledger, one row per settled call. These are the rows from the mainnet test round, to the seller wallet U7vg…36T6.</p></div>
+  <div class="tbl" data-proof></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>■</b>Before you sell</div><h2>Three things to have ready.</h2></div><p></p></div>
+  <div class="grid3">
+    <div class="panel"><h3>A USDC account</h3><p class="mut">Your pay-to wallet needs a USDC token account before the first sale. The seller command line checks this and tells you if it is missing (about 0.00075 SOL of rent, once).</p></div>
+    <div class="panel"><h3>A fee payer</h3><p class="mut">A separate wallet holding a little SOL. It pays about 10,001 lamports per settled call, so buyers never need SOL.</p></div>
+    <div class="panel"><h3>Your own data plan</h3><p class="mut">The demo tools read CoinGecko's Pro on-chain endpoints with your key. They return computed results with attribution, never raw API responses. Check your plan's terms before charging for a tool built on their data.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>▤</b>Demo tools</div><h2>Three tools built on CoinGecko on-chain data.</h2></div><p>Solana tokens and pools. Each returns a computed result, not a copy of the API response.</p></div>
+  <div class="tbl"><table><thead><tr><th>Tool</th><th>Price</th><th>Returns</th></tr></thead><tbody>
+    <tr><td class="mono">token_risk_brief</td><td class="mono">$0.005</td><td>Liquidity, concentration, pool age, turnover, FDV to liquidity, flags and a 0-100 screening score</td></tr>
+    <tr><td class="mono">pool_momentum</td><td class="mono">$0.005</td><td>Return, realised volatility, max drawdown and volume trend, plus data-quality flags for gaps and stale candles</td></tr>
+    <tr><td class="mono">trending_screen</td><td class="mono">$0.01</td><td>Trending pools above a liquidity and volume floor, with notes such as a 24-hour move over 300%</td></tr>
+  </tbody></table></div>
+  <p class="note">Powered by CoinGecko API. On-chain data provided by GeckoTerminal.</p>
+</div></section>
+
+<div id="foot"></div>
+<script src="/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+node_modules/
+.env
+.env.*
+!.env.example
+keys/
+*.key
+.keys/
+id.json
+*keypair*.json
+.pennyweight/
+*.jsonl
+coverage/
+.vercel/
+payer.json
+fee-payer.json
+
+# On-chain programs: throwaway devnet keys and build output never leave this machine.
+programs/keys/
+programs/**/target/
+programs/**/.anchor/

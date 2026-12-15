@@ -1,0 +1,13 @@
+# The two on-chain programs (devnet) and their tests. Kept outside the npm workspaces.
+[workspace]
+resolver = "2"
+members = ["registry", "vault"]
+# The tests load the built .so files and keep their own lockfile: litesvm and solana-program pin different versions.
+exclude = ["tests"]
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = "z"
+overflow-checks = true
+strip = true

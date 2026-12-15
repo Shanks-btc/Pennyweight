@@ -1,0 +1,116 @@
+Pennyweight end to end on Solana DEVNET (test token), 2026-12-15T07:33:18.750Z
+Path: agent -> buyer proxy -> seller -> facilitator -> vault program
+vault program    9HEp9CJQXLKxKa78QsJMSLz59bAWxKYAe8sdvK4XBS5Z
+registry program 5fhJy9rreM36XM7jeob5AWkXNF3NbjNmPgYa2egNUvQ7
+owner 2x2x...wkiD  agent JAiK...Yh84  seller 3GUo...Mi6Z  fee payer EUHB...Kvct
+test mint 7m1QkYtCz374d9LAfrRg4YNbtkEB7wc8zfzoCuBYfneS
+tool account 5pZhBqCZxqwQvMnefvtdtx6y5wYhCUHrLumzeMVhudNh (echo, price 1000)
+budget account AF8fWsruZMThLM2wQQMMdyDtXNa4p8VcBjRBzejpRkSy (total cap 3000, per call 2000, deposit 5000)
+setup: register 66wbhbHwF7okSLVJeSZhbunJ67HrVnS7fdi4Y4Z7R7LKQtvtR6w5jznMQJixuhSgHnYSVxSqMankDDgjHg1w4AhN
+       create budget 4LzSHonGb67gAqr3DQ6U2E5F9hdxy2USYFb8WQbeVshQFSfMzsGCjWbTYimLW5ngnyR5A2f5C99LDiR4dWXuDsSq
+       deposit 4iud5waK3RvCfkjWCmseUgxPEgPDQPRV5qeb8yRz7qGYtMcKTpcdHqRF1oCNvSmLX65TytRPFLQs7NCfv4mYUydP
+
+call 1: tool answered "call 1", paid 1000 through the vault
+  3j9f4LwxTXkhcPBtBJgScZMZQtCbwjAnQ9DsfTW2BfoeWgnvwE7DUDt68H432UxrRpqGGA22CFyyeMe15ciM2XmN
+  https://explorer.solana.com/tx/3j9f4LwxTXkhcPBtBJgScZMZQtCbwjAnQ9DsfTW2BfoeWgnvwE7DUDt68H432UxrRpqGGA22CFyyeMe15ciM2XmN?cluster=devnet
+call 2: tool answered "call 2", paid 1000 through the vault
+  8M9K9fnCwLekUbh1VK7z1whEFG7i5snftG67BkNw2s3XMtjqFFdSo9QeHdzQEu2yG8xJkWZ2rquvS57K4EPkKoQ
+  https://explorer.solana.com/tx/8M9K9fnCwLekUbh1VK7z1whEFG7i5snftG67BkNw2s3XMtjqFFdSo9QeHdzQEu2yG8xJkWZ2rquvS57K4EPkKoQ?cluster=devnet
+call 3: tool answered "call 3", paid 1000 through the vault
+  5Nes2T1rt5ZTLNwd7522mRmn3zhRBujDAsHPcxhLKEyxe6FoHJE31VwTcytxPckt9iZCA7BDxgqGi4iRX8noKSzG
+  https://explorer.solana.com/tx/5Nes2T1rt5ZTLNwd7522mRmn3zhRBujDAsHPcxhLKEyxe6FoHJE31VwTcytxPckt9iZCA7BDxgqGi4iRX8noKSzG?cluster=devnet
+
+call 4: Payment refused by the proxy (over_total_cap): price 1000 would pass the total cap (remaining 0). Remaining budget 0.000000 test tokens.
+  refused by the PROXY before anything was signed; the facilitator received nothing for this call
+
+Proxy bypassed: payments built and signed directly with the agent key
+  4th payment: refused by the PROGRAM with OverTotalCap (simulation error, nothing sent)
+    Program log: PW_REFUSED OverTotalCap
+  wrong price (999): refused by the PROGRAM with InvalidAmount (simulation error, nothing sent)
+    Program log: PW_REFUSED InvalidAmount
+  wrong payee: refused by the PROGRAM with PayeeNotAllowed (simulation error, nothing sent)
+    Program log: PW_REFUSED PayeeNotAllowed
+
+Checked on chain (getTransaction and the Budget account on devnet)
+  3j9f4LwxTXkhcPBt...: succeeded, invoked the vault program, payee token account +1000, vault -1000
+  8M9K9fnCwLekUbh1...: succeeded, invoked the vault program, payee token account +1000, vault -1000
+  5Nes2T1rt5ZTLNwd...: succeeded, invoked the vault program, payee token account +1000, vault -1000
+  Budget account: spent = 3000, call_count = 3, killed = false, total_cap = 3000, per_call_cap = 2000, vault balance = 2000
+
+Tool counter: 3
+
+Facilitator decisions:
+  facilitator op=verify ok=true reason=- tx=-
+  facilitator op=settle ok=true reason=- tx=3j9f...2XmN
+  facilitator op=verify ok=true reason=- tx=-
+  facilitator op=settle ok=true reason=- tx=8M9K...kKoQ
+  facilitator op=verify ok=true reason=- tx=-
+  facilitator op=settle ok=true reason=- tx=5Nes...KSzG
+
+=== Re-checked straight from devnet RPC (scripts/devnet-verify.ts) ===
+checked 2026-12-15T07:38:34.478Z against the public devnet RPC (genesis EtWTRABZ...), commitment finalized
+
+Programs
+  pennyweight_registry  5fhJy9rreM36XM7jeob5AWkXNF3NbjNmPgYa2egNUvQ7
+    executable: yes (BPF upgradeable loader), deployed at slot 533267540, program data 34981 bytes (45 loader bytes + the 34936-byte build: matches)
+    upgrade authority: 6QC8...w9XG
+    deploy transaction 3vt2rnUEhoJQDyhx...: succeeded at slot 533267540
+    https://explorer.solana.com/address/5fhJy9rreM36XM7jeob5AWkXNF3NbjNmPgYa2egNUvQ7?cluster=devnet
+    https://explorer.solana.com/tx/3vt2rnUEhoJQDyhxUgCzz66Qytp9WWT1nHowiRpnxQKbWwiYnsiJNs7kgerkqB8SEfwQY524pc5gtmHKZ8JkJUVg?cluster=devnet
+  pennyweight_vault  9HEp9CJQXLKxKa78QsJMSLz59bAWxKYAe8sdvK4XBS5Z
+    executable: yes (BPF upgradeable loader), deployed at slot 533267764, program data 52365 bytes (45 loader bytes + the 52320-byte build: matches)
+    upgrade authority: 6QC8...w9XG
+    deploy transaction 5hiX88TuafmCf4gh...: succeeded at slot 533267764
+    https://explorer.solana.com/address/9HEp9CJQXLKxKa78QsJMSLz59bAWxKYAe8sdvK4XBS5Z?cluster=devnet
+    https://explorer.solana.com/tx/5hiX88TuafmCf4ghzbc12jC9GjtR8b6qH7WJHwXQ7WunXWi4EgYRGoNm2MT47PRDuLfNkfmghjBTBHvhcPH3kt5c?cluster=devnet
+
+End-to-end run: agent -> buyer proxy -> seller -> facilitator -> vault program (budget AF8fWsruZMThLM2wQQMMdyDtXNa4p8VcBjRBzejpRkSy)
+  3j9f4LwxTXkhcPBt...iM2XmN  slot 533268326  2026-12-15T07:33:40.000Z  fee 10094 lamports
+    err = null; vault program 9HEp...BS5Z ran and succeeded; payee 3GUo...Mi6Z +1000, vault -1000 base units of the test mint
+    https://explorer.solana.com/tx/3j9f4LwxTXkhcPBtBJgScZMZQtCbwjAnQ9DsfTW2BfoeWgnvwE7DUDt68H432UxrRpqGGA22CFyyeMe15ciM2XmN?cluster=devnet
+  8M9K9fnCwLekUbh1...EPkKoQ  slot 533268341  2026-12-15T07:33:44.000Z  fee 10084 lamports
+    err = null; vault program 9HEp...BS5Z ran and succeeded; payee 3GUo...Mi6Z +1000, vault -1000 base units of the test mint
+    https://explorer.solana.com/tx/8M9K9fnCwLekUbh1VK7z1whEFG7i5snftG67BkNw2s3XMtjqFFdSo9QeHdzQEu2yG8xJkWZ2rquvS57K4EPkKoQ?cluster=devnet
+  5Nes2T1rt5ZTLNwd...noKSzG  slot 533268356  2026-12-15T07:33:48.000Z  fee 10045 lamports
+    err = null; vault program 9HEp...BS5Z ran and succeeded; payee 3GUo...Mi6Z +1000, vault -1000 base units of the test mint
+    https://explorer.solana.com/tx/5Nes2T1rt5ZTLNwd7522mRmn3zhRBujDAsHPcxhLKEyxe6FoHJE31VwTcytxPckt9iZCA7BDxgqGi4iRX8noKSzG?cluster=devnet
+
+Budget account AF8fWsruZMThLM2wQQMMdyDtXNa4p8VcBjRBzejpRkSy, owned by the vault program, decoded from its on-chain bytes
+  https://explorer.solana.com/address/AF8fWsruZMThLM2wQQMMdyDtXNa4p8VcBjRBzejpRkSy?cluster=devnet
+  owner          2x2x...wkiD
+  agent          JAiK...Yh84
+  mint           7m1QkYtCz374d9LAfrRg4YNbtkEB7wc8zfzoCuBYfneS
+  budgetId       1797320006624
+  totalCap       3000
+  perCallCap     2000
+  spent          3000
+  callCount      3
+  expiresAt      2026-12-15T08:33:26.000Z
+  killed         false
+  allowedSellers 3GUo...Mi6Z
+  vaultBalance   2000
+  spent 3000 of 3000, three calls, 2000 still in the vault (5000 deposited): consistent with the three settlements above
+
+Demo run (registry + vault, budget 14GiENxQtok6PRR6GNKYo9UN9nsPKzUBnKtmRby1w4dC, since closed)
+  2SLkm8qqVf47AyEi...YjTDqm  slot 533268065  2026-12-15T07:32:38.000Z  fee 10000 lamports
+    err = null; vault program 9HEp...BS5Z ran and succeeded; payee 3GUo...Mi6Z +1000, vault -1000 base units of the test mint
+    https://explorer.solana.com/tx/2SLkm8qqVf47AyEiqruSzuy3B7mVmuWc9RMJRTZYEUDfuoHaTnFoJmQeRB6Zx8n13oYWP6URHQYcwhdL4YjTDqm?cluster=devnet
+  5oiiaH93uCJ8EmEJ...m8maDV  slot 533268075  2026-12-15T07:32:40.000Z  fee 10000 lamports
+    err = null; vault program 9HEp...BS5Z ran and succeeded; payee 3GUo...Mi6Z +1000, vault -1000 base units of the test mint
+    https://explorer.solana.com/tx/5oiiaH93uCJ8EmEJSKdtFRtTFTyQQJGPBXTbAubv7anQRDgNGVMSi2KDgnhB4S49iJeTFp25z82uWoFpb8m8maDV?cluster=devnet
+  3bQ6bTNG4fajPSay...jDVyxE  slot 533268082  2026-12-15T07:32:42.000Z  fee 10000 lamports
+    err = null; vault program 9HEp...BS5Z ran and succeeded; payee 3GUo...Mi6Z +1000, vault -1000 base units of the test mint
+    https://explorer.solana.com/tx/3bQ6bTNG4fajPSayd8KaAw2h8TMEHQ1xYGonztKgvY8KBpgpp8Az6AqJUTBzWZ2ZHnRpAteSwmWFM4G6C4jDVyxE?cluster=devnet
+  kill (owner): 5P6qwuJ36SEREqwJ...Wnqwhw succeeded, vault program ran, https://explorer.solana.com/tx/5P6qwuJ36SEREqwJgRv7vR3JgVZ5LegrD1SmThfXVaXovgeiMs5KvVGwX4KkD8tMaCw9aAdjjctsbay1qpWnqwhw?cluster=devnet
+  withdraw and close: 3AZK4etUf8Q3xZNU...Jn7LrV succeeded, vault program ran, https://explorer.solana.com/tx/3AZK4etUf8Q3xZNUbqkCQgUtoCSN2wcvCq45PmRTTQshJL3ME6twfDiHSWkpFGnv1tFgmytP5BF7UkPX1QJn7LrV?cluster=devnet
+  after withdraw and close: the Budget account and its vault token account no longer exist on chain
+
+Refusals (none became a transaction: the proxy stopped its call before anything was signed; the program's were simulated against the live devnet accounts)
+  [end-to-end] 4th call through the proxy: refused by the PROXY with over_total_cap
+  [end-to-end] 4th payment: refused by the PROGRAM with OverTotalCap
+  [end-to-end] wrong price (999): refused by the PROGRAM with InvalidAmount
+  [end-to-end] wrong payee: refused by the PROGRAM with PayeeNotAllowed
+  [demo] 4th payment: refused by the PROGRAM with OverTotalCap
+  [demo] wrong price (999): refused by the PROGRAM with InvalidAmount
+  [demo] wrong payee: refused by the PROGRAM with PayeeNotAllowed
+  [demo] payment after kill: refused by the PROGRAM with Killed

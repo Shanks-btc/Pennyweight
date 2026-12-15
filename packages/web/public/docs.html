@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f1e9">
+<title>Docs · Pennyweight</title>
+<meta name="description" content="Quickstart, refusal rules and limits for Pennyweight, payments middleware for AI agents and MCP builders on Solana.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body data-page="docs">
+<div id="nav"></div>
+
+<div class="wrap docs">
+  <nav class="side" aria-label="Docs sections">
+    <a href="#quickstart">Quickstart</a><a href="#seller">Sell a tool</a><a href="#buyer">Run an agent</a>
+    <a href="#settle">How a payment settles</a><a href="#rules">Refusal rules</a><a href="#limits">Limits</a><a href="#data">Demo tools and data</a>
+  </nav>
+  <article class="doc">
+    <h2 id="quickstart">Quickstart</h2>
+    <p>Pennyweight runs on Node 20.12 or newer. Clone the repository, install, and fill in <span class="mono">.env</span> from <span class="mono">.env.example</span>. Never commit <span class="mono">.env</span> or a keypair file.</p>
+    <div class="codebox"><pre>npm install
+cp .env.example .env     # set SOLANA_RPC_URL and COINGECKO_PRO_API_KEY
+npm test                 # offline: the whole payment path against a stub facilitator
+npm run demo             # offline walkthrough: paid calls, then refusals, then the kill switch</pre></div>
+    <h3>Wallets you need for mainnet</h3>
+    <ul>
+      <li><b>Payer</b>: holds USDC. This is the on-chain ceiling on what an agent can ever spend.</li>
+      <li><b>Pay-to</b>: receives the USDC. It needs a USDC token account first.</li>
+      <li><b>Fee payer</b>: holds a little SOL and pays the network fee, so buyers need no SOL.</li>
+    </ul>
+    <p>Keypair files are 64-number JSON arrays. They stay on your machine.</p>
+
+    <h2 id="seller">Sell a tool</h2>
+    <p>Run the built-in demo tools behind USDC prices, or wrap your own with the library. The <a class="mut" href="/seller"><u>seller page</u></a> writes either for you.</p>
+    <div data-tabs><div class="tabs"><button data-t="a">Command line</button><button data-t="b">Library</button></div>
+      <div class="codebox" data-pane="a"><pre>npm run sell -- --pay-to &lt;your wallet&gt; --fee-payer ./fee-payer.json --port 8788
+# seller on http://127.0.0.1:8788/mcp
+# manifest: /.well-known/pennyweight.json</pre></div>
+      <div class="codebox hide" data-pane="b"><pre>const seller = await createSeller({
+  payTo, facilitator: createLocalFacilitator({ feePayer, rpcUrl }),
+  tools: [{ name: "my_tool", description: "…", price: "$0.005", inputSchema, handler }],
+});
+serveHttp({ newServer: seller.newServer, manifest: seller.manifest, port: 8788 });</pre></div></div>
+    <p>Tool names are lower-case letters, digits and underscores, starting with a letter. Prices are dollar strings such as <span class="mono">"$0.005"</span>.</p>
+
+    <h2 id="buyer">Run an agent on a budget</h2>
+    <div class="codebox"><pre>npm run buy -- --upstream-url http://127.0.0.1:8788/mcp \
+  --budget 0.05 --per-call 0.01 --expires 60m \
+  --allow token_risk_brief=&lt;seller pay-to address&gt; \
+  --keypair ./payer.json --dashboard 8787</pre></div>
+    <p>The proxy speaks MCP over stdio, so any MCP client can launch it as a server. It adds two tools of its own: <span class="mono">pennyweight_budget</span> reports the live budget, and <span class="mono">pennyweight_kill</span> stops all payments. <span class="mono">--upstream-cmd</span> takes a command in place of a URL for a local stdio server.</p>
+
+    <h2 id="settle">How a payment settles</h2>
+    <p>Pennyweight uses the x402 <span class="mono">exact</span> scheme on Solana mainnet, paid in USDC.</p>
+    <ul>
+      <li>The buyer proxy checks the budget, then signs a USDC payment for the exact price.</li>
+      <li>The seller verifies it, runs the tool, and only then settles. A tool that throws, returns an error or exceeds 15 seconds is not charged.</li>
+      <li>Settlement returns a transaction signature. That signature is the receipt.</li>
+      <li>If settlement fails after a payment was signed, the amount stays held for 150 seconds, then is released.</li>
+      <li>A payment that is replayed is refused.</li>
+    </ul>
+
+    <h2 id="rules">Refusal rules</h2>
+    <p>Refusals reach the agent as plain tool errors carrying the code and a short reason. Nothing is signed for a refused call.</p>
+    <div class="tbl"><table><thead><tr><th>Code</th><th>Refused when</th></tr></thead><tbody>
+      <tr><td class="mono">killed</td><td>The stop button or <span class="mono">pennyweight_kill</span> was used.</td></tr>
+      <tr><td class="mono">budget_expired</td><td>The expiry time has passed.</td></tr>
+      <tr><td class="mono">unknown_tool</td><td>The tool is not on the allowlist.</td></tr>
+      <tr><td class="mono">payee_not_allowed</td><td>The seller asks to be paid at an address the allowlist does not name for that tool.</td></tr>
+      <tr><td class="mono">unsupported_requirements</td><td>The seller's payment terms are not ones the proxy supports.</td></tr>
+      <tr><td class="mono">invalid_amount</td><td>The price is not a valid amount.</td></tr>
+      <tr><td class="mono">over_per_call_cap</td><td>The price exceeds the per-call cap.</td></tr>
+      <tr><td class="mono">over_total_cap</td><td>The price would take spending past the total budget.</td></tr>
+    </tbody></table></div>
+    <div class="callout">The budget state is written atomically. If the state file cannot be read, the proxy treats the budget as fully spent rather than as empty.</div>
+
+    <h2 id="limits">Limits</h2>
+    <ul>
+      <li>With the <span class="mono">exact</span> scheme the cap is enforced by the proxy, not by the chain. The on-chain bound is the payer wallet's balance. Fund it with what you are willing to lose.</li>
+      <li>A signed payment stays valid for about 20 seconds after verification. In testing, a tool that ran 50 seconds failed to settle, which is why sellers stop tools at 15 seconds.</li>
+      <li>A payment the client made is not necessarily settled. Only a returned transaction signature counts.</li>
+      <li>Settling costs about 10,001 lamports per call, paid by the seller's fee payer.</li>
+    </ul>
+
+    <h2 id="data">Demo tools and data</h2>
+    <p>The sold demo tools read CoinGecko's Pro on-chain endpoints for Solana. Results are computed, not copied. Responses are cached in memory for 30 seconds and never stored. Every result carries the attribution below.</p>
+    <div class="callout">Powered by CoinGecko API. On-chain data provided by GeckoTerminal.</div>
+    <p>Pennyweight is derived from Sluice, built for the QIE Hackathon 3.0. The Solana implementation, including the payment path, facilitator, seller, buyer guard, dashboard and tools, was built from 1 December 2026.</p>
+  </article>
+</div>
+
+<div id="foot"></div>
+<script src="/site.js"></script>
+</body>
+</html>

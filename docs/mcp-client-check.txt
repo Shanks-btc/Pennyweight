@@ -1,0 +1,53 @@
+MCP client check on Solana DEVNET (test token), 2026-12-15T13:10:07.730Z
+client: @modelcontextprotocol/sdk StdioClientTransport on win32, node v24.14.0; no environment is passed to the buyer, as a desktop client does
+devnet vault budget BxJr...Gd2H (total 6000, per call 2000, test token); echo tool price 1000; seller 3GUo...Mi6Z
+
+1. tools/list, paid call, budget, kill
+start: README, Windows form (cmd /c npm ...), server URL http://127.0.0.1:<port>/mcp
+  tools/list: pennyweight_budget, pennyweight_kill, echo
+  paid call: tool answered "first call", 1000 base units, settlement 2PwNVpKijFZLRSw3j9nPtYjWTAMh6AcKk6DmHMBU28JVszua8dcMtnAYhXV3WzboyWT4YoCXQdD7LEsdCVkq6qhM
+    https://explorer.solana.com/tx/2PwNVpKijFZLRSw3j9nPtYjWTAMh6AcKk6DmHMBU28JVszua8dcMtnAYhXV3WzboyWT4YoCXQdD7LEsdCVkq6qhM?cluster=devnet
+  pennyweight_budget: remaining 0.004000 -> 0.003000, payments 0 -> 1, killed null
+  pennyweight_kill: "All payments are stopped."
+  next paid call: refused: Payment refused by the proxy (killed): kill switch is on: stopped by the agent or owner. Remaining budget 0.003000 test tokens.
+  pennyweight_budget after the kill: killed "stopped by the agent or owner", remaining 0.003000 (the refused call spent nothing)
+
+2. the other README forms, one paid call each
+start: README, default form (npm ...), server URL http://127.0.0.1:<port>/mcp
+  tools/list: pennyweight_budget, pennyweight_kill, echo
+  paid call: tool answered "form README, default form (npm ...)", 1000 base units, settlement 5GNL4GHW47J7nSvCNMht2bLwtFDMs9GZkUJFmoAWBaVEtLtDZUAMVBvaspMurL4cDtN19UTGDGBQGXg8NqoewErZ
+    https://explorer.solana.com/tx/5GNL4GHW47J7nSvCNMht2bLwtFDMs9GZkUJFmoAWBaVEtLtDZUAMVBvaspMurL4cDtN19UTGDGBQGXg8NqoewErZ?cluster=devnet
+  RESULT: works
+start: README, node form (node --import tsx ...), server URL http://127.0.0.1:<port>/mcp
+  tools/list: pennyweight_budget, pennyweight_kill, echo
+  paid call: tool answered "form README, node form (node --import tsx ...)", 1000 base units, settlement 61Qi2XJdMbZ9nzx2Eo8Y9ptGXQptWiZakW2zAXRBsbqLQ3T3siPHveG2VqQ6wexsPQJdUro6MpXn2kWsmo6D8NjV
+    https://explorer.solana.com/tx/61Qi2XJdMbZ9nzx2Eo8Y9ptGXQptWiZakW2zAXRBsbqLQ3T3siPHveG2VqQ6wexsPQJdUro6MpXn2kWsmo6D8NjV?cluster=devnet
+  RESULT: works
+
+3. a server URL with two query parameters (room=alpha&tag=beta)
+  unquoted, node form (no shell involved)
+start: README, node form (node --import tsx ...), server URL http://127.0.0.1:<port>/mcp?room=alpha&tag=beta
+  paid call: tool answered "query test", 1000 base units, settlement 4L55NAEEfEDgXyrPUbAPeFAwXJuaeBYgB4y6WiYbnzJBwTuHBw1R7jcoXtGMNhNVLYoRMf9uc6WXgnYrDeLwhC49
+    https://explorer.solana.com/tx/4L55NAEEfEDgXyrPUbAPeFAwXJuaeBYgB4y6WiYbnzJBwTuHBw1R7jcoXtGMNhNVLYoRMf9uc6WXgnYrDeLwhC49?cluster=devnet
+    RESULT: works, the seller received both query parameters
+  unquoted, Windows form (cmd /c)
+start: README, Windows form (cmd /c npm ...), server URL http://127.0.0.1:<port>/mcp?room=alpha&tag=beta
+  NOT READY: MCP error -32000: Connection closed
+  proxy stderr: error: need --budget, --per-call, --keypair and at least one --allow tool=PayTo
+  proxy stderr: 'tag' is not recognized as an internal or external command,
+  proxy stderr: operable program or batch file.
+    RESULT: broken (the buyer did not start with this URL)
+  wrapped in double quotes, Windows form (cmd /c)
+start: README, Windows form (cmd /c npm ...), server URL "http://127.0.0.1:<port>/mcp?room=alpha&tag=beta"
+  NOT READY: MCP error -32000: Connection closed
+  proxy stderr: error: need --budget, --per-call, --keypair and at least one --allow tool=PayTo
+  proxy stderr: 'tag' is not recognized as an internal or external command,
+  proxy stderr: operable program or batch file.
+    RESULT: broken (the buyer did not start with this URL)
+
+Checked on chain
+  2PwNVpKijFZLRSw3...: succeeded, vault program ran, payee +1000, vault -1000
+  5GNL4GHW47J7nSvC...: succeeded, vault program ran, payee +1000, vault -1000
+  61Qi2XJdMbZ9nzx2...: succeeded, vault program ran, payee +1000, vault -1000
+  4L55NAEEfEDgXyrP...: succeeded, vault program ran, payee +1000, vault -1000
+4 paid calls, tool ran 4 times

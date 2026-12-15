@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f1e9">
+<title>Run an agent on a budget · Pennyweight</title>
+<meta name="description" content="Let an AI agent pay for MCP tools in USDC without being able to overspend.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body data-page="buyer">
+<div id="nav"></div>
+
+<section class="phead"><div class="wrap">
+  <div class="eyebrow"><b>▶</b>For agent owners</div>
+  <h1>Let an agent pay. Not overspend.</h1>
+  <p class="lede">Put the Pennyweight proxy between your agent and a paid MCP server. It signs only what the budget allows, writes every spend to disk before the payment leaves, and gives you a stop button.</p>
+</div></section>
+
+<section class="sec" style="padding-top:60px"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>▶</b>Try it</div><h2>Spend a budget in your browser.</h2></div>
+    <p>Same rules as the proxy. Nothing is signed and no network is used.</p></div>
+  <div class="panel" data-sim></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>$</b>Set it up</div><h2>Build your command.</h2></div>
+    <p>Name the one seller address each tool may be paid at. A call asking to be paid anywhere else is refused.</p></div>
+  <div class="grid2" data-buyer-builder style="align-items:start">
+    <div class="panel">
+      <div class="field"><label>Paid MCP server URL</label><input name="url" value="http://127.0.0.1:8788/mcp"></div>
+      <div class="row2"><div class="field"><label>Total budget (USD)</label><input name="budget" value="0.05"></div>
+        <div class="field"><label>Per-call cap (USD)</label><input name="cap" value="0.01"></div></div>
+      <div class="row2"><div class="field"><label>Expires in</label><input name="expires" value="60m"></div>
+        <div class="field"><label>Dashboard port</label><input name="dash" value="8787"></div></div>
+      <div class="row2"><div class="field"><label>Allowed tool</label><input name="tool" value="token_risk_brief"></div>
+        <div class="field"><label>Payer keypair file</label><input name="key" value="./payer.json"></div></div>
+      <div class="field"><label>Seller pay-to address</label><input name="payto" placeholder="From the seller's manifest"></div>
+      <div class="field"><label>Your system</label><select name="os"><option value="unix">macOS or Linux</option><option value="win">Windows</option></select></div>
+      <div data-warn style="font-size:13px"></div>
+    </div>
+    <div data-tabs>
+      <div class="tabs"><button data-t="cmd">Command line</button><button data-t="mcp">MCP client config</button></div>
+      <div class="codebox" data-pane="cmd"><pre id="out-cmd"></pre></div>
+      <div class="codebox hide" data-pane="mcp"><pre id="out-mcp"></pre></div>
+      <p class="note hide" data-pane="mcp">Replace &lt;path-to-pennyweight&gt; with the absolute path of your clone. On Windows the config starts npm through cmd, because many clients cannot launch npm directly.</p>
+      <p class="note">Repeat <span class="mono">--allow tool=PayTo</span> for each tool. The agent then sees the seller's tools plus <span class="mono">pennyweight_budget</span> and <span class="mono">pennyweight_kill</span>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow"><b>▤</b>Dashboard</div><h2>Your stop button, on your machine.</h2></div>
+    <p>Pass <span class="mono">--dashboard 8787</span> and open <span class="mono">http://127.0.0.1:8787</span>. It binds to your computer only and refuses requests from any other host name.</p></div>
+  <div class="grid3">
+    <div class="panel"><h3>Spend</h3><p class="mut">Remaining, spent, held and the payment count, against the total cap.</p></div>
+    <div class="panel"><h3>Receipts</h3><p class="mut">Each settled call with its Solscan link. Each blocked call with the rule that stopped it.</p></div>
+    <div class="panel"><h3>Stop</h3><p class="mut">One button halts all payments. The agent's next paid call gets a plain <span class="mono">killed</span> error until you resume.</p></div>
+  </div>
+</div></section>
+
+<div id="foot"></div>
+<script src="/site.js"></script>
+</body>
+</html>
