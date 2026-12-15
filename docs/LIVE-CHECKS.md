@@ -1,5 +1,4 @@
 # Live checks on Solana mainnet (throwaway wallets, real USDC, December 2026)
-All payments went only to a throwaway seller wallet and a throwaway fee-payer wallet created for these tests.
 | Check | Result |
 |---|---|
 | x402 `exact` payment, in-process facilitator, MCP tool | PASS. Payer -1000 base units USDC, seller +1000 ($0.001). Verify 55 ms, settle 537 ms, whole request 715 ms. Fee paid by the fee-payer wallet: 10,001 lamports. |
