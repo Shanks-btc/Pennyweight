@@ -511,15 +511,5 @@ Forward steps that this README and `docs/VERIFIED.md` already name:
 | CoinGecko API, GeckoTerminal | | on-chain data for Solana, with attribution |
 | Vercel | | static hosting for the website |
 
-## Credits
-The site design follows the style of the Tessel template on Framer, used as a style reference; no code or assets were copied.
-
-Photographers: [Vitaly Gariev](https://unsplash.com/photos/woman-working-on-a-laptop-at-a-desk-5ruK7pUXzrA) · [Zan Lazarevic](https://unsplash.com/photos/person-using-laptop-computer-0WzeC6JtbHU) · [Jakub Żerdzicki](https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-calculator-and-a-notebook-LNnmSumlwO4) · [litoon dev](https://unsplash.com/photos/a-group-of-men-sitting-at-a-table-working-on-laptops-2K1CdpU5ABo)
-
-Photos are from Unsplash and used under the Unsplash licence. They are stock photos, not Pennyweight users.
-
-## Security
-No keys in the repo. `.env` and keypair files are git-ignored. Logs and the ledger redact key material and API keys and show addresses as first and last four characters.
-
 ## Licence
 MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
