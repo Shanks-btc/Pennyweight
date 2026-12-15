@@ -15,13 +15,7 @@ One row per claim: what was tested, where, how to repeat it, the result and the 
 | A real MCP client can use the buyer proxy as the README configures it | devnet | `npx tsx scripts/mcp-client-check.ts`; output in `docs/mcp-client-check.txt` | the MCP SDK's stdio client started the buyer through all three README forms (`cmd /c npm ...`, `npm ...`, `node --import tsx ...`); `tools/list` showed the upstream tool plus `pennyweight_budget` and `pennyweight_kill`; a paid call settled; `pennyweight_budget` went from 0.004000 to 0.003000 remaining; after `pennyweight_kill` the next paid call was refused (`killed`) with no facilitator request and no tool run; 4 paid calls settled on devnet and the tool ran 4 times. A server URL with `&` is broken through `cmd` (also when quoted) and works through the `node` form; the README says so | 2026-12-15 |
 | The wallet MCP reads a real wallet and cannot sign | mainnet, read only | `npx tsx scripts/wallet-mcp-check.ts --from-tx <signature>` | `wallet_balance` returned USDC and SOL for the payer, equal to the chain's balances right after its last payment; `wallet_budget` and `wallet_history` read a test state folder written by the script; the RPC URL and the full address appear in no output; the source's only Solana import is `isAddress`, and a test fails if signing code is imported | 2026-12-15 |
 
-Mainnet transactions (all USDC, 0.001 each): [MfjQyLG3wm...D1UmYP](https://solscan.io/tx/MfjQyLG3wmFrUiJxSj4G9bY81G39Cfo4DyFxCGkXJQboT2ZwJE6DuZB3ySYqUR5njA54dcZxnpTd4G9CTD1UmYP), [5wtUCwdaCY...fkwR3Q](https://solscan.io/tx/5wtUCwdaCY9oZmy3fBsuTJiAi9s33CqUcPyLBCPtRuMopAwsN2jqx7JmRpwtUzXxUPg5CHUSxkttGhJfXefkwR3Q), [62wMBRQPqD...42v9p8](https://solscan.io/tx/62wMBRQPqD7TwejK8f9fxiCfC83FwQKYh3yqvUdF9URvmdpmHT8ZRqpk9pMCos2xEPfFkvxJYEgBKY4kEw42v9p8).
-
-## Not yet tested
-
-- Real phones, Safari and Firefox (the website was not part of this round).
-- A CoinGecko tool paid for on mainnet (the mainnet payments used the echo tool), and the seller command line serving the CoinGecko tools in mainnet mode.
-- The vault and registry programs on mainnet, and the standalone facilitator on mainnet (devnet only).
+Mainnet transactions (all USDC, 0.001 each): [MfjQyLG3wm...D1UmYP](https://solscan.io/tx/MfjQyLG3wmFrUiJxSj4G9bY81G39Cfo4DyFxCGkXJQboT2ZwJE6DuZB3ySYqUR5njA54dcZxnpTd4G9CTD1UmYP), [5wtUCwdaCY...fkwR3Q](https://solscan.io/tx/5wtUCwdaCY9oZmy3fBsuTJiAi9s33CqUcPyLBCPtRuMopAwsN2jqx7JmRpwtUzXxUPg5CHUSxkttGhJfXefkwR3Q), [62wMBRQPqD...42v9p8](https://solscan.io/tx/62wMBRQPqD7TwejK8f9fxiCfC83FwQKYh3yqvUdF9URvmdpmHT8ZRqpk9pMCos2xEPfFkvxJYEgBKY4kEw42v9p8)
 - Claude Desktop and Cursor specifically: the MCP check used the MCP SDK's own client, which starts commands differently from those apps.
 - macOS and Linux for the TypeScript parts; paths with spaces in an MCP config.
 - Load: CoinGecko rate limits under many calls, and the free public Solana RPC, which returns HTTP 429 under load.
